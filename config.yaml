@@ -57,7 +57,7 @@ agent:
   confidence_known_base: 0.65
   confidence_unknown_base: 0.30
   confidence_per_row: 0.02
-  prompt_path: prompts/advisor_v1.md
+  prompt_path: prompts/advisor_v2.md
   prompt_versions:
     advisor_v1: prompts/advisor_v1.md
     advisor_v2: prompts/advisor_v2.md

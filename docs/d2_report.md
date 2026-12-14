@@ -55,3 +55,31 @@ Fused 的 `threshold_visible` recall 為 **0.681**，`threshold_blind` recall �
 - `outputs/test_results.json`、`outputs/coverage.json`、`outputs/junit.xml`
 
 D2 未包含 OnlineDetector、Agent/advisor、報告模組，以及多 seed 穩健度與 ablation；這些項目留待後續任務。
+
+
+## 更正（D4 後補記）
+
+D2 執行時，批次偵測沒有把 baseline 區段（前 120 筆，用於訓練模型）標為不評分。因此訓練期間產生了一個 PATTERN 事件（2024-06-03 20:27，分數 0.649），並被算進事件數與評估。後續已修正為 baseline 區段不評分、不產生警報，與串流模式（從 baseline 之後開始）一致。
+
+修正後，上文以下數字改變。「更正後」數值取自 `outputs/evaluation.json` 與 `outputs/incidents.json`：
+
+| 項目 | D2 原記載 | 更正後 |
+|---|---:|---:|
+| `detect` 事件數 | 20 | 19 |
+| IF only precision | 0.658 | 0.667 |
+| IF only F1 | 0.539 | 0.542 |
+| IF only FPR | 0.063 | 0.061 |
+| IF only false incidents / 100 正常列 | 2.302 | 2.909 |
+| Fused precision | 0.747 | 0.755 |
+| Fused F1 | 0.725 | 0.729 |
+| Fused FPR | 0.063 | 0.061 |
+| Fused false incidents / 100 正常列 | 2.302 | 2.909 |
+| 開發集 pooled row F1 | 0.7573 | 0.7632 |
+| 開發集 false incidents / 正常列 | 35 / 3,911 | 23 / 2,751 |
+| 開發集 false incidents / 100 正常列 | 0.895 | 0.836 |
+
+說明：
+
+- 未列出的數字不變，包括 threshold-only 全部指標、事件偵測率、fused recall、分組與各故障 recall、`alert_threshold`。
+- False incidents / 100 正常列上升，主要是因為排除 baseline 後分母（可評分的正常列）變小，不代表偵測變差。
+- 目標差距一節的結論不變：fused F1 仍低於 0.75，false incident rate 仍高於 2/100。

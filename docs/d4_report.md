@@ -67,7 +67,9 @@ D4 的實作先由 Codex 完成，再由 Claude Code 交叉審查並修正，見
 
 「混入簡體字」以無法用 Big5（cp950）編碼的字元判斷，是粗略的估計。上表為一次性檢查結果，沒有寫進 `outputs/`。
 
-規格要求的**人工評分尚未完成**，`human_score` 保留為 pending，沒有自行填分。
+**人工選擇：保留 advisor_v2**，已設為 `config.yaml` 的 `agent.prompt_path` 預設值。理由：每次都引用 SOP、建議最完整（平均 3.9 項）；v1 緊急程度多半留英文且有 2 次未引用 SOP，v3 過於精簡（平均 2.5 項）。
+
+各版本的數值 `human_score` 仍保留為 pending，沒有自行填分；目前只有版本選擇，沒有逐項評分。
 
 ## Code review
 
@@ -88,7 +90,7 @@ D4 的實作先由 Codex 完成，再由 Claude Code 交叉審查並修正，見
 
 ## 尚待完成
 
-- **Prompt 人工評分**：需要人工閱讀 `outputs/prompt_comparison.json` 的建議內容後評分。
+- **Prompt 逐項人工評分**：已選定 v2，但 `human_score` 數值尚未填寫。
 - **AI 使用紀錄**：`docs/spec/spec-ai-usage.md` 不在專案中，因此 `docs/ai_usage_log.csv` 尚未建立。
 - **CI 綠燈**：需要推上 GitHub 後確認。
 - **`results.json`、正式報告與簡報**：屬 D5 範圍。D4 數值目前在 `outputs/evaluation.json` 與 `outputs/prompt_comparison.json`。
