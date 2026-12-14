@@ -16,7 +16,7 @@ from factory_agent.detector import (
     threshold_check,
 )
 from factory_agent.generator import generate_sensor_data
-from factory_agent.incidents import Incident, build_incidents
+from factory_agent.incidents import SENSORS, Incident, build_incidents
 from factory_agent.preprocess import preprocess_sensor_data
 
 DEVELOPMENT_SEEDS = tuple(range(100, 110))
@@ -382,8 +382,10 @@ def _fit_and_score(
 def evaluate_robustness(cfg: Config) -> dict[str, Any]:
     """Evaluate fused row F1 across configured unseen robustness seeds."""
     seeds = list(
-        range(cfg.eval.robustness_seed_start,
-              cfg.eval.robustness_seed_start + cfg.eval.robustness_seed_count)
+        range(
+            cfg.eval.robustness_seed_start,
+            cfg.eval.robustness_seed_start + cfg.eval.robustness_seed_count,
+        )
     )
     values: list[float] = []
     with TemporaryDirectory(prefix="factory-alert-robustness-") as temp_dir:
@@ -416,10 +418,20 @@ def evaluate_ablations(cfg: Config) -> dict[str, Any]:
 
     weighted_detector = cfg.detector.model_copy(update={"fusion": "weighted"})
     weighted_cfg = cfg.model_copy(update={"detector": weighted_detector})
+    weighted_threshold, _ = tune_alert_threshold(weighted_cfg)
+    weighted_cfg = weighted_cfg.model_copy(
+        update={
+            "detector": weighted_detector.model_copy(update={"alert_threshold": weighted_threshold})
+        }
+    )
     weighted = fuse(rule, scores, weighted_cfg)
-    results["fused_weighted"] = evaluate_methods(
-        data, rule, scores, weighted, weighted_cfg
-    )["fused"]
+    results["fused_weighted"] = evaluate_methods(data, rule, scores, weighted, weighted_cfg)[
+        "fused"
+    ]
+    results["fused_weighted"]["alert_threshold"] = weighted_threshold
+    results["fused_weighted"]["threshold_note"] = (
+        "re-tuned on development seeds for weighted fusion"
+    )
 
     rolling_data, rolling_rule, rolling_scores, rolling_fused = _fit_and_score(
         processed, cfg, without_rolling_features=True
@@ -469,7 +481,7 @@ def evaluate_prompt_versions(cfg: Config) -> dict[str, Any]:
         build_incidents(data, scored, cfg),
         key=lambda item: (item.alert_type != "BREACH", -item.peak_score),
     )[: cfg.agent.prompt_eval_events]
-    tools = FactoryTools(processed, cfg)
+    tools = FactoryTools(data, cfg)
     versions: dict[str, Any] = {}
     for name, prompt_path in cfg.agent.prompt_versions.items():
         agent_cfg = cfg.model_copy(
@@ -477,14 +489,20 @@ def evaluate_prompt_versions(cfg: Config) -> dict[str, Any]:
         )
         advisor = OllamaAdvisor(agent_cfg, TemplateAdvisor(agent_cfg))
         valid_json = 0
+        first_attempt_valid = 0
+        attempts = 0
+        schema_valid = 0
         sop_refs_generated = 0
         sop_refs_valid = 0
         samples: list[dict[str, Any]] = []
         for incident in incidents:
             sops = tools.search_sop(incident.fault_hint, [incident.fault_hint])
-            advice, fallback = advisor.advise(incident, sops, {})
+            advice, fallback = advisor.advise(incident, sops, _advice_context(tools, incident, cfg))
             metadata = advisor.last_metadata
             valid_json += int(bool(metadata.get("json_valid")))
+            first_attempt_valid += int(bool(metadata.get("first_attempt_json_valid")))
+            attempts += int(metadata.get("attempts", 0))
+            schema_valid += int(bool(metadata.get("schema_valid")))
             sop_refs_generated += int(metadata.get("sop_refs_generated", 0))
             sop_refs_valid += int(metadata.get("sop_refs_valid", 0))
             samples.append(
@@ -499,6 +517,11 @@ def evaluate_prompt_versions(cfg: Config) -> dict[str, Any]:
             "prompt_path": prompt_path,
             "sample_size": len(incidents),
             "json_valid_rate": valid_json / len(incidents) if incidents else 0.0,
+            "first_attempt_json_valid_rate": (
+                first_attempt_valid / len(incidents) if incidents else 0.0
+            ),
+            "mean_attempts": attempts / len(incidents) if incidents else 0.0,
+            "schema_valid_rate": schema_valid / len(incidents) if incidents else 0.0,
             "sop_reference_accuracy": (
                 sop_refs_valid / sop_refs_generated if sop_refs_generated else None
             ),
@@ -507,3 +530,17 @@ def evaluate_prompt_versions(cfg: Config) -> dict[str, Any]:
             "samples": samples,
         }
     return {"status": "completed", "versions": versions}
+
+
+def _advice_context(tools: Any, incident: Any, cfg: Config) -> dict[str, Any]:
+    """Collect the same causal tool context the agent passes to the advisor."""
+    end_ts = str(incident.end)
+    return {
+        "recent_readings": tools.get_recent_readings(end_ts=end_ts, n=cfg.agent.recent_readings),
+        "sensor_stats": {
+            sensor: tools.get_sensor_stats(
+                sensor=sensor, window=cfg.agent.stats_window, end_ts=end_ts
+            )
+            for sensor in SENSORS
+        },
+    }

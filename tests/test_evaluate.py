@@ -1,10 +1,20 @@
 """Tests for row, event, group, and development threshold evaluation."""
 
+import json
+from typing import Any
+
 import pandas as pd
 
 from factory_agent.config import load_config
 from factory_agent.detector import threshold_check
-from factory_agent.evaluate import _fault_metrics, _row_metrics, evaluate_methods
+from factory_agent.evaluate import (
+    _fault_metrics,
+    _row_metrics,
+    evaluate_ablations,
+    evaluate_methods,
+    evaluate_prompt_versions,
+    evaluate_robustness,
+)
 from factory_agent.incidents import build_incidents
 
 
@@ -103,3 +113,91 @@ def test_evl_03_group_and_fault_recall_are_hand_computable() -> None:
     assert faults["sensor_stuck"] == 0.5
     assert groups["threshold_visible"] == 2 / 3
     assert groups["threshold_blind"] == 1 / 3
+
+
+def test_robustness_uses_configured_unseen_seeds() -> None:
+    """D4 stability evaluation reports per-seed F1 and aggregate statistics."""
+    config = load_config("config.yaml")
+    config.eval.robustness_seed_start = 3
+    config.eval.robustness_seed_count = 2
+    result = evaluate_robustness(config)
+    assert result["seeds"] == [3, 4]
+    assert len(result["f1_by_seed"]) == 2
+    assert result["f1_mean"] == sum(result["f1_by_seed"]) / 2
+    assert result["f1_std"] >= 0
+
+
+def test_ablation_evaluation_reports_all_six_methods() -> None:
+    """D4 ablation output covers the three base methods and three ablations."""
+    result = evaluate_ablations(load_config("config.yaml"))
+    assert set(result) == {
+        "threshold_only",
+        "if_only",
+        "fused_max",
+        "fused_weighted",
+        "without_rolling_features",
+        "without_hard_breach_floor",
+    }
+    assert all("row" in metrics and "event" in metrics for metrics in result.values())
+    weighted = result["fused_weighted"]
+    assert weighted["alert_threshold"] != load_config("config.yaml").detector.alert_threshold
+    assert weighted["row"] != result["threshold_only"]["row"]
+
+
+def test_prompt_versions_skip_live_calls_when_ollama_is_disabled() -> None:
+    """Prompt versions are listed as pending instead of claiming unrun comparisons."""
+    result = evaluate_prompt_versions(load_config("config.yaml"))
+    assert result["status"] == "skipped"
+    assert set(result["versions"]) == {"advisor_v1", "advisor_v2", "advisor_v3"}
+    assert all(item["human_score"] is None for item in result["versions"].values())
+
+
+def test_prompt_versions_compare_same_fixed_incidents_with_mock_ollama(monkeypatch) -> None:
+    """Prompt comparison measures JSON and raw SOP validity on one fixed sample."""
+    config = load_config("config.yaml")
+    config.agent.use_ollama = True
+    config.agent.prompt_eval_events = 3
+    calls = 0
+
+    class Response:
+        def __init__(self, body: dict[str, Any]) -> None:
+            self.body = body
+
+        def __enter__(self) -> "Response":
+            return self
+
+        def __exit__(self, *args: Any) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return json.dumps(self.body).encode()
+
+    def fake_urlopen(request: Any, timeout: int) -> Response:
+        nonlocal calls
+        calls += 1
+        payload = json.loads(request.data)
+        user_context = json.loads(payload["messages"][1]["content"])
+        assert len(user_context["context"]["recent_readings"]) == config.agent.recent_readings
+        assert set(user_context["context"]["sensor_stats"]) == {"temp", "pressure", "vibration"}
+        sop_refs = [item["id"] for item in user_context["sops"][:1]]
+        answer = {
+            "probable_cause": "Possible equipment issue",
+            "actions": ["Inspect the affected equipment"],
+            "urgency": "Review",
+            "sop_refs": sop_refs,
+            "confidence": 0.6,
+        }
+        return Response({"message": {"content": json.dumps(answer)}})
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    result = evaluate_prompt_versions(config)
+    assert result["status"] == "completed"
+    assert calls == config.agent.prompt_eval_events * len(config.agent.prompt_versions)
+    for metrics in result["versions"].values():
+        assert metrics["sample_size"] == config.agent.prompt_eval_events
+        assert metrics["json_valid_rate"] == 1.0
+        assert metrics["first_attempt_json_valid_rate"] == 1.0
+        assert metrics["mean_attempts"] == 1.0
+        assert metrics["schema_valid_rate"] == 1.0
+        assert metrics["sop_reference_accuracy"] == 1.0
+        assert metrics["human_score"] is None

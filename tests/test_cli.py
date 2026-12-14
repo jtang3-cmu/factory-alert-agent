@@ -55,6 +55,16 @@ def test_cli_evaluate_tunes_on_development_seeds_and_writes_metrics(tmp_path: Pa
     assert result["development_tuning"]["development_seeds"] == list(range(100, 110))
     assert 0.0 <= result["alert_threshold"] <= 1.0
     assert set(("threshold_only", "if_only", "fused")) <= set(result)
+    assert result["robustness"]["seeds"] == list(range(20))
+    assert set(result["ablation"]) == {
+        "threshold_only",
+        "if_only",
+        "fused_max",
+        "fused_weighted",
+        "without_rolling_features",
+        "without_hard_breach_floor",
+    }
+    assert result["prompt_versions"]["status"] == "skipped"
     saved_config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     assert saved_config["detector"]["alert_threshold"] == pytest.approx(result["alert_threshold"])
 

@@ -129,3 +129,71 @@ def test_ollama_invalid_json_retries_then_falls_back(context, monkeypatch) -> No
     assert calls == config.agent.ollama_max_retries + 1
     assert fallback is True
     assert advice.source == "template"
+
+
+def test_ollama_non_object_json_falls_back_without_crashing(context, monkeypatch) -> None:
+    """T-AGT-05: a JSON array or string reply is retried and falls back, never raises."""
+    config, _, incidents = context
+    config = config.model_copy(deep=True)
+    config.agent.ollama_max_retries = 1
+    incident = incidents[0]
+    sops = FactoryTools(pd.DataFrame(), config).search_sop(incident.fault_hint, [])
+    replies = iter(['["not", "an", "object"]', '"just a string"'])
+
+    class Response:
+        def __enter__(self) -> "Response":
+            return self
+
+        def __exit__(self, *args: Any) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return json.dumps({"message": {"content": next(replies)}}).encode()
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: Response())
+    advisor = OllamaAdvisor(config, TemplateAdvisor(config))
+    advice, fallback = advisor.advise(incident, sops, {})
+    assert fallback is True
+    assert advice.source == "template"
+    assert advisor.last_metadata["attempts"] == 2
+    assert advisor.last_metadata["json_valid"] is False
+
+
+def test_ollama_retry_success_is_not_counted_as_first_attempt_valid(context, monkeypatch) -> None:
+    """Prompt metrics separate first-attempt JSON validity from success after retry."""
+    config, _, incidents = context
+    config = config.model_copy(deep=True)
+    config.agent.ollama_max_retries = 1
+    incident = incidents[0]
+    sops = FactoryTools(pd.DataFrame(), config).search_sop(incident.fault_hint, [])
+    good = json.dumps(
+        {
+            "probable_cause": "cause",
+            "actions": ["inspect"],
+            "urgency": "Review",
+            "sop_refs": [sops[0]["id"], "SOP-FAKE-99"],
+            "confidence": 0.5,
+        }
+    )
+    replies = iter(["not-json", good])
+
+    class Response:
+        def __enter__(self) -> "Response":
+            return self
+
+        def __exit__(self, *args: Any) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return json.dumps({"message": {"content": next(replies)}}).encode()
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: Response())
+    advisor = OllamaAdvisor(config, TemplateAdvisor(config))
+    advice, fallback = advisor.advise(incident, sops, {})
+    assert fallback is False
+    assert advisor.last_metadata["json_valid"] is True
+    assert advisor.last_metadata["first_attempt_json_valid"] is False
+    assert advisor.last_metadata["attempts"] == 2
+    assert advisor.last_metadata["sop_refs_generated"] == 2
+    assert advisor.last_metadata["sop_refs_valid"] == 1
+    assert advice.sop_refs == [sops[0]["id"]]

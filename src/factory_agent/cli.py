@@ -26,7 +26,13 @@ from factory_agent.detector import (
     save_iforest,
     threshold_check,
 )
-from factory_agent.evaluate import evaluate_methods, tune_alert_threshold
+from factory_agent.evaluate import (
+    evaluate_ablations,
+    evaluate_methods,
+    evaluate_prompt_versions,
+    evaluate_robustness,
+    tune_alert_threshold,
+)
 from factory_agent.incidents import Incident, build_incidents
 from factory_agent.online import OnlineDetector
 from factory_agent.preprocess import preprocess_sensor_data
@@ -378,6 +384,9 @@ def _run_evaluation(config_path: str | Path) -> dict[str, object]:
     metrics = evaluate_methods(scoring_data, threshold, if_scores, fused, cfg)
     metrics["alert_threshold"] = selected_threshold
     metrics["development_tuning"] = tuning
+    metrics["robustness"] = evaluate_robustness(cfg)
+    metrics["ablation"] = evaluate_ablations(cfg)
+    metrics["prompt_versions"] = evaluate_prompt_versions(cfg)
     output_dir = Path(cfg.paths.outputs)
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "evaluation.json").write_text(

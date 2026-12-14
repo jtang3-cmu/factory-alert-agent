@@ -60,3 +60,5 @@ T-AGT-02–05 依 `spec-eval-test.md` §11 放在 `tests/test_advisor.py`；共�
 - `outputs/test_results.json`、`outputs/coverage.json`、`outputs/junit.xml`
 
 D3 未包含 Ollama advisor 實測、prompt 版本比較（`advisor_v2/v3`）、穩健度與消融實驗，以及 `agent.mode: llm_planned`；這些留待 D4 之後。
+
+> 後記：Ollama 實測、prompt 版本比較、穩健度與消融已在 D4 完成，見 `docs/d4_report.md`。

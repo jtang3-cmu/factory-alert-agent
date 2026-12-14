@@ -1,8 +1,8 @@
 {
   "exit_code": 0,
-  "tests": 54,
+  "tests": 60,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "coverage_percent": 96.34247714048213
+  "coverage_percent": 96.64378337147215
 }

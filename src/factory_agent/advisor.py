@@ -77,6 +77,9 @@ class OllamaAdvisor:
         valid_refs = {str(sop["id"]) for sop in sops}
         self.last_metadata = {
             "json_valid": False,
+            "first_attempt_json_valid": False,
+            "schema_valid": False,
+            "attempts": 0,
             "sop_refs_generated": 0,
             "sop_refs_valid": 0,
         }
@@ -108,7 +111,8 @@ class OllamaAdvisor:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        for _ in range(self.config.agent.ollama_max_retries + 1):
+        for attempt in range(self.config.agent.ollama_max_retries + 1):
+            self.last_metadata["attempts"] = attempt + 1
             try:
                 with urllib.request.urlopen(
                     request, timeout=self.config.agent.ollama_timeout_s
@@ -116,20 +120,31 @@ class OllamaAdvisor:
                     response_data = json.loads(response.read().decode("utf-8"))
                 raw_content = response_data["message"]["content"]
                 parsed = json.loads(raw_content)
+                if not isinstance(parsed, dict):
+                    continue
                 self.last_metadata["json_valid"] = True
-                raw_refs = parsed.get("sop_refs", [])
+                if attempt == 0:
+                    self.last_metadata["first_attempt_json_valid"] = True
+                raw_value = parsed.get("sop_refs", [])
+                raw_refs = [str(ref) for ref in raw_value] if isinstance(raw_value, list) else []
                 self.last_metadata["sop_refs_generated"] = len(raw_refs)
                 self.last_metadata["sop_refs_valid"] = sum(ref in valid_refs for ref in raw_refs)
                 parsed["alert_type"] = incident.alert_type
                 parsed["source"] = "ollama"
-                parsed["sop_refs"] = [
-                    ref for ref in raw_refs if ref in valid_refs
-                ]
+                parsed["sop_refs"] = [ref for ref in raw_refs if ref in valid_refs]
                 if not parsed.get("actions"):
                     continue
                 advice = Advice.model_validate(parsed)
+                self.last_metadata["schema_valid"] = True
                 return advice, False
-            except (OSError, ValueError, KeyError, TypeError, urllib.error.URLError):
+            except (
+                OSError,
+                ValueError,
+                KeyError,
+                TypeError,
+                AttributeError,
+                urllib.error.URLError,
+            ):
                 continue
         return self.template.advise(incident, sops), True
 

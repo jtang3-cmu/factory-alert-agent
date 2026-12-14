@@ -1,4 +1,4 @@
-.PHONY: setup data detect evaluate stream test all
+.PHONY: setup data detect evaluate stream prompts test all
 
 setup:
 	python -m pip install -r requirements.txt -e .
@@ -14,6 +14,9 @@ evaluate:
 
 stream:
 	python -m factory_agent.cli stream
+
+prompts:
+	python scripts/compare_prompts.py
 
 test:
 	python scripts/run_tests.py

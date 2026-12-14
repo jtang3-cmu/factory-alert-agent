@@ -1,0 +1,652 @@
+{
+  "status": "completed",
+  "versions": {
+    "advisor_v1": {
+      "prompt_path": "prompts/advisor_v1.md",
+      "sample_size": 10,
+      "json_valid_rate": 1.0,
+      "first_attempt_json_valid_rate": 1.0,
+      "mean_attempts": 1.0,
+      "schema_valid_rate": 1.0,
+      "sop_reference_accuracy": 1.0,
+      "human_score": null,
+      "human_score_status": "pending manual review",
+      "samples": [
+        {
+          "incident_id": "INC-0004",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "壓力讀值出現瞬時尖峰，可能是由於閥門或壓力調節器的瞬時反應或故障。",
+            "actions": [
+              "檢查壓力傳感器是否正常運作",
+              "檢查閥門和壓力調節器",
+              "監控壓力讀數，確認是否持續高於正常範圍",
+              "如果需要，執行現場隔離程序"
+            ],
+            "urgency": "Immediate inspection",
+            "sop_refs": [
+              "SOP-PRESS-01"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0006",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "疑似軸承磨損，導致振動水平上升。",
+            "actions": [
+              "檢查軸承溫度和潤滑狀態",
+              "檢查固定螺栓和振動源",
+              "安排軸承檢查",
+              "如果振動增加，減少機器負載"
+            ],
+            "urgency": "Within the current shift",
+            "sop_refs": [
+              "SOP-VIB-01"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0007",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "可能因冷却系统效能下降或外部環境溫度升高導致溫度過高。",
+            "actions": [
+              "檢驗冷卻系統的作業狀態",
+              "確認空氣流通和冷卻液循環是否正常",
+              "如果溫度持續上升，減輕負荷"
+            ],
+            "urgency": "Within the current shift",
+            "sop_refs": [
+              "SOP-TEMP-01"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0010",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "過熱可能是由於冷卻系統故障或負載過大所致。",
+            "actions": [
+              "檢查冷卻系統是否正常運作",
+              "確認是否有過大的負載",
+              "檢視散熱風扇和冷卻液循環狀態"
+            ],
+            "urgency": "Within the current shift",
+            "sop_refs": [],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0014",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "機械軸承磨損導致振動增大。",
+            "actions": [
+              "檢查軸承溫度和潤滑狀態。",
+              "檢查安裝螺栓並確認振動來源。",
+              "根據需要調整機器負荷以減少振動。",
+              "安排軸承檢修計劃。",
+              "監控振動變化，確保在可接受範圍內。"
+            ],
+            "urgency": "Within the current shift",
+            "sop_refs": [
+              "SOP-VIB-01"
+            ],
+            "confidence": 0.9,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0018",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "壓力傳感器讀值波動或壓力控制回路出現故障",
+            "actions": [
+              "驗證壓力傳感器和流程設定點",
+              "檢查閥門和調壓器",
+              "檢查壓力控制回路",
+              "如壓力持續高，按照現場隔離程序操作"
+            ],
+            "urgency": "立即檢查",
+            "sop_refs": [
+              "SOP-PRESS-01"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0001",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "可能的原因是壓力傳感器存在瞬時讀數波動，可能是由線路噪聲或機械松動引起的。",
+            "actions": [
+              "檢查傳感器線路有無松動或噪聲",
+              "檢查是否有機械鬆動或共振",
+              "確認採樣設置是否正確"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0005",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "壓力傳感器的读值波动可能是由于 Wiring 運行中的噪音或鬆動，或是機械松動或共振造成的。",
+            "actions": [
+              "Inspect sensor wiring and power noise",
+              "Check for mechanical looseness or resonance",
+              "Review sampling settings"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0017",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "可能原因是電纜接觸不良或機械松動和共振，或者採樣設置不正確。",
+            "actions": [
+              "檢查並固定電纜接觸點",
+              "檢查設備是否有松動或共振",
+              "確認採樣設置是否正確"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0019",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "可能存在机械松动或共振，或者传感器供电线路存在噪声干扰。",
+            "actions": [
+              "检查并固定传感器的接线，确保无松动或干扰。",
+              "检查机械部件是否有松动，尤其是与振动传感器相关的部件。",
+              "验证数据采集的采样设置，确保采样频率和间隔符合标准。",
+              "记录当前传感器状态，准备进一步的故障排除步骤。",
+              "如果持续出现异常，考虑更换振动传感器进行进一步诊断。"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        }
+      ]
+    },
+    "advisor_v2": {
+      "prompt_path": "prompts/advisor_v2.md",
+      "sample_size": 10,
+      "json_valid_rate": 1.0,
+      "first_attempt_json_valid_rate": 1.0,
+      "mean_attempts": 1.0,
+      "schema_valid_rate": 1.0,
+      "sop_reference_accuracy": 1.0,
+      "human_score": null,
+      "human_score_status": "pending manual review",
+      "samples": [
+        {
+          "incident_id": "INC-0004",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "壓力突然升高可能是由於閥門或調壓器問題導致。",
+            "actions": [
+              "檢查壓力控制回路",
+              "如果壓力仍然高，遵循現場隔離程序",
+              "確認壓力傳感器和過程設定點",
+              "檢查閥門和調壓器"
+            ],
+            "urgency": "立即檢查",
+            "sop_refs": [
+              "SOP-PRESS-01"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0006",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "疑似軸承磨損，基於最大振動讀數和感測器統計數據。",
+            "actions": [
+              "立即通知維護團隊進行現場確認和進一步檢查。",
+              "根據現有的振動讀數，建議減輕設備負載。",
+              "安排軸承檢查，以確定是否有磨損或其他問題。",
+              "監測其他感測器的數據，以評估是否其他參數也受到影響。",
+              "記錄此事件並上傳相關數據以供未來參考和分析。"
+            ],
+            "urgency": "立即",
+            "sop_refs": [
+              "SOP-VIB-01"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0007",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "可能原因是設備的冷卻系統出現問題，導致溫度持續升高。",
+            "actions": [
+              "檢查冷卻系統，確保風扇和冷卻循環正常運行。",
+              "如果溫度繼續升高，減少設備負荷。",
+              "通知維修人員進行詳細檢查。",
+              "記錄此事件並進行後續分析以防止未來發生類似問題。",
+              "通知操作人員注意溫度變化並準備應對措施。"
+            ],
+            "urgency": "Within the current shift",
+            "sop_refs": [
+              "SOP-TEMP-01"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0010",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "可能由於冷卻系統問題或負載過大導致溫度過高。",
+            "actions": [
+              "檢視冷卻系統",
+              "檢查冷卻液循環",
+              "監控溫度並在必要時減少負載"
+            ],
+            "urgency": "當前班次內",
+            "sop_refs": [
+              "SOP-TEMP-01"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0014",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "Based on the provided data, the vibration sensor reading suggests potential bearing wear, though the temperature and pressure readings are within normal ranges. The vibration levels have been increasing over time, indicating a possible issue.",
+            "actions": [
+              "Inspect the bearing temperature and lubrication",
+              "Check the mounting bolts and vibration source",
+              "Schedule a bearing inspection",
+              "Monitor the vibration levels closely",
+              "Reduce the operating load if vibration levels continue to increase"
+            ],
+            "urgency": "Within the current shift",
+            "sop_refs": [
+              "SOP-VIB-01"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0018",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "可能原因是壓力控制器出現故障或是閥門調節失常，導致壓力突然升高。",
+            "actions": [
+              "檢查壓力控制回路是否正常運行。",
+              "檢查閥門和調壓器是否有損壞或調節失常。",
+              "如果壓力持續高於正常範圍，執行現場隔離手續。"
+            ],
+            "urgency": "立即檢查",
+            "sop_refs": [
+              "SOP-PRESS-01"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0001",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "可能原因是壓力傳感器受到電源噪聲干擾或機械松動引起的震動干擾，導致壓力讀數波動。",
+            "actions": [
+              "檢查壓力傳感器的電源線路以排除噪聲影響",
+              "檢查傳感器是否有松動或共振現象",
+              "確認採樣配置是否正確"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0005",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "压力传感器读数波动可能是由于电源噪声或机械松动引起的。",
+            "actions": [
+              "检查传感器电源线，确保没有松动或损坏",
+              "检查传感器安装位置，确认没有松动或共振",
+              "确认采样设置是否正确无误"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0017",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "机械松动或共振导致的振动波动",
+            "actions": [
+              "检查并确认传感器的连接和布线",
+              "检查设备是否有松动或共振现象",
+              "审核并确认传感器的采样设置"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0019",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "可能為機器因機械鬆動或共振導致的干擾，或是感測器的連接和採樣設置出現問題。",
+            "actions": [
+              "立即檢查感測器連接是否鬆動或共振。",
+              "確認感測器採樣設置是否正確。",
+              "檢查感測器供電是否有干擾。",
+              "如有需要，重新配置感測器的採樣頻率和範圍。",
+              "通知設備維護團隊進行進一步檢查和調校"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        }
+      ]
+    },
+    "advisor_v3": {
+      "prompt_path": "prompts/advisor_v3.md",
+      "sample_size": 10,
+      "json_valid_rate": 1.0,
+      "first_attempt_json_valid_rate": 1.0,
+      "mean_attempts": 1.0,
+      "schema_valid_rate": 1.0,
+      "sop_reference_accuracy": 1.0,
+      "human_score": null,
+      "human_score_status": "pending manual review",
+      "samples": [
+        {
+          "incident_id": "INC-0004",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "壓力突然升高可能是由於閥門或调节器故障",
+            "actions": [
+              "檢查壓力控制回路",
+              "如果壓力仍然高，遵循現場隔離程序"
+            ],
+            "urgency": "立即檢查",
+            "sop_refs": [
+              "SOP-PRESS-01"
+            ],
+            "confidence": 0.9,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0006",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "vibration levels increased, indicative of bearing wear",
+            "actions": [
+              "Schedule bearing inspection",
+              "Inspect bearing temperature and lubrication",
+              "Check mounting bolts and vibration source"
+            ],
+            "urgency": "Within the current shift",
+            "sop_refs": [
+              "SOP-VIB-01"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0007",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "溫度傳感器讀數高，可能是由於冷卻系統故障或負載過大。",
+            "actions": [
+              "檢查冷卻系統",
+              "減少負載，如果溫度繼續上升"
+            ],
+            "urgency": "當前班次內",
+            "sop_refs": [
+              "SOP-TEMP-01"
+            ],
+            "confidence": 0.9,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0010",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "設備過熱可能是由於冷卻系統故障或負載過大。",
+            "actions": [
+              "檢查冷卻系統",
+              "如果溫度持續上升，減少負載"
+            ],
+            "urgency": "當前班次內",
+            "sop_refs": [
+              "SOP-TEMP-01"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0014",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "機械軸承磨損導致振動增加",
+            "actions": [
+              "安排軸承檢查",
+              "如果振動繼續增加，減少運行負載"
+            ],
+            "urgency": "當前班次內",
+            "sop_refs": [
+              "SOP-VIB-01"
+            ],
+            "confidence": 0.9,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0018",
+          "fallback": false,
+          "advice": {
+            "alert_type": "BREACH",
+            "probable_cause": "壓力突然上升可能是由於閥門或調壓器問題引發的壓力峰值。",
+            "actions": [
+              "檢查壓力控制回路",
+              "遵循現場隔離程序，如果壓力仍然高"
+            ],
+            "urgency": "立即檢查",
+            "sop_refs": [
+              "SOP-PRESS-01"
+            ],
+            "confidence": 0.9,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0001",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "可能原因是壓力傳感器的電源噪聲或機械鬆動導致的變異突發。",
+            "actions": [
+              "檢查傳感器電源線路，確保無噪聲",
+              "檢查機械部件是否松動或共振",
+              "確認採樣設定是否正確"
+            ],
+            "urgency": "立即確認",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0005",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "壓力傳感器的測量值出現突然變異，可能是由於電源噪聲或機械松動引起的。",
+            "actions": [
+              "檢查傳感器連接線路是否有鬆動或接觸不良",
+              "檢查傳感器周圍是否有松動部件或共振源",
+              "確認采樣設置是否正確無誤"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0017",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "可能的原因是電纜松動或共振，或者採樣設置不正確。",
+            "actions": [
+              "檢查並固定電纜",
+              "檢查是否有鬆動或共振",
+              "確認採樣設置是否正確"
+            ],
+            "urgency": "需要即時確認",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.85,
+            "source": "ollama"
+          },
+          "human_score": null
+        },
+        {
+          "incident_id": "INC-0019",
+          "fallback": false,
+          "advice": {
+            "alert_type": "PATTERN",
+            "probable_cause": "機器可能出現松動或共振，導致振動異常",
+            "actions": [
+              "檢查並固定鬆動部件",
+              "檢查傳感器接線是否牢固",
+              "確認採樣設置是否正確"
+            ],
+            "urgency": "Prompt verification",
+            "sop_refs": [
+              "SOP-VIB-02"
+            ],
+            "confidence": 0.8,
+            "source": "ollama"
+          },
+          "human_score": null
+        }
+      ]
+    }
+  },
+  "model": "qwen2.5:7b"
+}
