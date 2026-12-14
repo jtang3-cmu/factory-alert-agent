@@ -1,0 +1,116 @@
+[
+  {
+    "ticket_id": "TCK-0001",
+    "incident_id": "INC-0004",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "The observed pattern is consistent with Pressure spike response. Suggested checks: Verify the pressure sensor and process setpoint; Inspect valves and regulators.",
+      "actions": [
+        "Check the pressure control loop",
+        "Follow site isolation procedures if pressure remains high"
+      ],
+      "urgency": "Immediate inspection",
+      "sop_refs": [
+        "SOP-PRESS-01"
+      ],
+      "confidence": 0.71,
+      "source": "template"
+    }
+  },
+  {
+    "ticket_id": "TCK-0002",
+    "incident_id": "INC-0006",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "The observed pattern is consistent with Bearing wear response. Suggested checks: Inspect bearing temperature and lubrication; Check mounting bolts and vibration source.",
+      "actions": [
+        "Schedule bearing inspection",
+        "Reduce operating load if vibration increases"
+      ],
+      "urgency": "Within the current shift",
+      "sop_refs": [
+        "SOP-VIB-01"
+      ],
+      "confidence": 0.8500000000000001,
+      "source": "template"
+    }
+  },
+  {
+    "ticket_id": "TCK-0003",
+    "incident_id": "INC-0007",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "The observed pattern is consistent with High temperature response. Suggested checks: Verify the temperature sensor reading; Inspect cooling airflow and coolant circulation.",
+      "actions": [
+        "Inspect the cooling system",
+        "Reduce load if temperature continues rising"
+      ],
+      "urgency": "Within the current shift",
+      "sop_refs": [
+        "SOP-TEMP-01"
+      ],
+      "confidence": 0.73,
+      "source": "template"
+    }
+  },
+  {
+    "ticket_id": "TCK-0004",
+    "incident_id": "INC-0010",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "The observed pattern is consistent with High temperature response. Suggested checks: Verify the temperature sensor reading; Inspect cooling airflow and coolant circulation.",
+      "actions": [
+        "Inspect the cooling system",
+        "Reduce load if temperature continues rising"
+      ],
+      "urgency": "Within the current shift",
+      "sop_refs": [
+        "SOP-TEMP-01"
+      ],
+      "confidence": 0.79,
+      "source": "template"
+    }
+  },
+  {
+    "ticket_id": "TCK-0005",
+    "incident_id": "INC-0014",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "The observed pattern is consistent with Bearing wear response. Suggested checks: Inspect bearing temperature and lubrication; Check mounting bolts and vibration source.",
+      "actions": [
+        "Schedule bearing inspection",
+        "Reduce operating load if vibration increases"
+      ],
+      "urgency": "Within the current shift",
+      "sop_refs": [
+        "SOP-VIB-01"
+      ],
+      "confidence": 0.87,
+      "source": "template"
+    }
+  },
+  {
+    "ticket_id": "TCK-0006",
+    "incident_id": "INC-0018",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "The observed pattern is consistent with Pressure spike response. Suggested checks: Verify the pressure sensor and process setpoint; Inspect valves and regulators.",
+      "actions": [
+        "Check the pressure control loop",
+        "Follow site isolation procedures if pressure remains high"
+      ],
+      "urgency": "Immediate inspection",
+      "sop_refs": [
+        "SOP-PRESS-01"
+      ],
+      "confidence": 0.75,
+      "source": "template"
+    }
+  }
+]

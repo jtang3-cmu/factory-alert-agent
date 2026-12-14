@@ -1,0 +1,49 @@
+- id: SOP-TEMP-01
+  title: High temperature response
+  fault_types: [overheat]
+  keywords: [temperature, cooling, overheat]
+  checks: [Verify the temperature sensor reading, Inspect cooling airflow and coolant circulation]
+  actions: [Inspect the cooling system, Reduce load if temperature continues rising]
+  urgency: Within the current shift
+- id: SOP-PRESS-01
+  title: Pressure spike response
+  fault_types: [pressure_spike]
+  keywords: [pressure, valve, spike]
+  checks: [Verify the pressure sensor and process setpoint, Inspect valves and regulators]
+  actions: [Check the pressure control loop, Follow site isolation procedures if pressure remains high]
+  urgency: Immediate inspection
+- id: SOP-VIB-01
+  title: Bearing wear response
+  fault_types: [bearing_wear]
+  keywords: [vibration, bearing, lubrication]
+  checks: [Inspect bearing temperature and lubrication, Check mounting bolts and vibration source]
+  actions: [Schedule bearing inspection, Reduce operating load if vibration increases]
+  urgency: Within the current shift
+- id: SOP-SENSOR-01
+  title: Sensor signal integrity
+  fault_types: [sensor_stuck]
+  keywords: [sensor, stuck, wiring, signal]
+  checks: [Inspect sensor wiring and connectors, Compare the channel with an independent measurement]
+  actions: [Check sensor power and signal path, Replace or recalibrate the sensor if needed]
+  urgency: Prompt verification
+- id: SOP-DRIFT-01
+  title: Multiple sensor drift
+  fault_types: [multi_drift]
+  keywords: [drift, calibration, multiple sensors]
+  checks: [Compare affected sensors with calibrated references, Review recent process setpoint changes]
+  actions: [Verify instrument calibration, Check for a shared process cause]
+  urgency: Within the current shift
+- id: SOP-VIB-02
+  title: Sensor variance burst response
+  fault_types: [variance_burst]
+  keywords: [variance, noise, vibration, wiring]
+  checks: [Inspect sensor wiring and power noise, Check for mechanical looseness or resonance, Review sampling settings]
+  actions: [Secure sensor wiring, Inspect for looseness or resonance, Verify sampling configuration]
+  urgency: Prompt verification
+- id: SOP-GEN-01
+  title: General anomaly review
+  fault_types: [unknown]
+  keywords: [anomaly, review, sensor]
+  checks: [Verify sensor readings against an independent reference, Review recent operating conditions]
+  actions: [Inspect the dominant sensor, Continue monitoring and escalate if the alert persists]
+  urgency: Routine review
