@@ -1,0 +1,196 @@
+{
+  "deck": {
+    "title": "Smart Factory Alert Agent",
+    "subtitle": "感測異常偵測、事件彙整與維護建議",
+    "language": "zh-TW",
+    "duration_min": 15.5,
+    "slide_count": 12
+  },
+  "slides": [
+    {
+      "id": "s01",
+      "title": "Smart Factory Alert Agent",
+      "bullets": [
+        "設備感測異常偵測、事件彙整與建議流程"
+      ],
+      "figure": "outputs\\figures\\architecture.png",
+      "speaker_notes": "介紹專案目標與偵測、建議的責任分工。",
+      "minutes": 0.5,
+      "source_keys": [
+        "meta.seed",
+        "meta.version"
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "資料與前處理",
+      "bullets": [
+        "資料列數：500",
+        "異常列：105",
+        "未評分列：4"
+      ],
+      "figure": "outputs\\figures\\timeseries.png",
+      "speaker_notes": "資料由固定 seed 產生；前處理只使用當下與過去資料。",
+      "minutes": 1,
+      "source_keys": [
+        "data.n_rows",
+        "data.n_abnormal",
+        "data.unscorable"
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "偵測與 Agent 架構",
+      "bullets": [
+        "題目門檻與 Isolation Forest 融合",
+        "固定流程工具呼叫與 SOP 建議"
+      ],
+      "figure": "outputs\\figures\\architecture.png",
+      "speaker_notes": "門檻負責已知越界；Isolation Forest 補充整體模式偵測。",
+      "minutes": 1.5,
+      "source_keys": [
+        "model.n_estimators",
+        "model.alert_threshold"
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "六類異常設計",
+      "bullets": [
+        "門檻可見列數：47",
+        "門檻盲區列數：58"
+      ],
+      "figure": "outputs\\figures\\timeseries.png",
+      "speaker_notes": "盲區類別刻意維持在題目門檻內，檢驗 ML 的補充能力。",
+      "minutes": 1.5,
+      "source_keys": [
+        "data.group_counts.threshold_visible",
+        "data.group_counts.threshold_blind"
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "偵測方法比較",
+      "bullets": [
+        "Threshold F1：0.444",
+        "IF F1：0.542",
+        "Fused F1：0.729"
+      ],
+      "figure": "outputs\\figures\\metrics_compare.png",
+      "speaker_notes": "列層級表現需與事件偵測率和誤報成本一起判讀。",
+      "minutes": 1.5,
+      "source_keys": [
+        "metrics.row_level.threshold.f1",
+        "metrics.row_level.iforest.f1",
+        "metrics.row_level.fused.f1"
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "事件層級與消融",
+      "bullets": [
+        "事件偵測率：0.917",
+        "門檻盲區 recall：0.724",
+        "誤報事件率：2.909 / 100 正常列"
+      ],
+      "figure": "outputs\\figures\\per_fault_recall.png",
+      "speaker_notes": "比較消融結果，說明 rolling 特徵和 hard-breach floor 的作用。",
+      "minutes": 1.5,
+      "source_keys": [
+        "metrics.event_level.detection_rate",
+        "metrics.per_group.threshold_blind.fused.recall",
+        "metrics.event_level.false_alert_incidents_per_100_normal"
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Live demo",
+      "bullets": [
+        "使用 make demo 逐列重播感測資料"
+      ],
+      "figure": "outputs\\figures\\scores.png",
+      "speaker_notes": "示範事件開啟、建議產生與 stream/batch 一致性。",
+      "minutes": 3,
+      "source_keys": [
+        "stream.equivalent_to_batch",
+        "stream.per_row_ms_p95"
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Incident 建議與工單",
+      "bullets": [
+        "事件數：19",
+        "工單數：6",
+        "Advisor prompt 狀態：completed"
+      ],
+      "figure": "outputs\\figures\\scores.png",
+      "speaker_notes": "展示事件歸因、SOP、ETA 與 ticket 輸出。",
+      "minutes": 1,
+      "source_keys": [
+        "agent.n_incidents",
+        "agent.n_tickets"
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "品質保證",
+      "bullets": [
+        "通過測試：72",
+        "覆蓋率：92.22%",
+        "批次與串流一致：True"
+      ],
+      "figure": "outputs\\figures\\confusion.png",
+      "speaker_notes": "列出測試、覆蓋率與批次/串流驗證狀況。",
+      "minutes": 0.5,
+      "source_keys": [
+        "tests.passed",
+        "tests.coverage_percent",
+        "stream.equivalent_to_batch"
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "AI 工具工作流",
+      "bullets": [
+        "工具：Claude Code (Opus 5.5), Codex (OpenAI), Ollama (Qwen2.5:7b)",
+        "Prompt 比較狀態：completed"
+      ],
+      "figure": "outputs\\figures\\architecture.png",
+      "speaker_notes": "AI 工具使用時間如未記錄，明確說明資料缺口，不估填。",
+      "minutes": 2,
+      "source_keys": [
+        "ai_usage.entries",
+        "ai_usage.total_minutes_with_ai"
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "限制與上線藍圖",
+      "bullets": [
+        "模擬資料需以現場資料重新校準",
+        "透過 MQTT/OPC-UA 串接設備資料"
+      ],
+      "figure": "outputs\\figures\\architecture.png",
+      "speaker_notes": "說明合成資料的限制與上線所需的驗證工作。",
+      "minutes": 1,
+      "source_keys": [
+        "data.n_rows",
+        "stream.per_row_ms_p95"
+      ]
+    },
+    {
+      "id": "s12",
+      "title": "總結與 Q&A",
+      "bullets": [
+        "融合偵測、事件管理、工具建議與可重現評估"
+      ],
+      "figure": "outputs\\figures\\metrics_compare.png",
+      "speaker_notes": "回顧核心發現並回答問題。",
+      "minutes": 0.5,
+      "source_keys": [
+        "metrics.row_level.fused.f1"
+      ]
+    }
+  ]
+}

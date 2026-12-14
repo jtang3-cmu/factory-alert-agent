@@ -108,6 +108,24 @@ def _event_metrics(
         if len(matches):
             hits += 1
             delays.append(int(matches[0]) - start)
+    by_fault: dict[str, dict[str, Any]] = {}
+    for fault in cfg.faults:
+        fault_events = [event for event in events if event[2] == fault]
+        fault_delays: list[int] = []
+        fault_hits = 0
+        for start, end, _ in fault_events:
+            matches = alert_positions[
+                (alert_positions >= start - tolerance) & (alert_positions <= end + tolerance)
+            ]
+            if len(matches):
+                fault_hits += 1
+                fault_delays.append(int(matches[0]) - start)
+        by_fault[fault] = {
+            "detected_events": fault_hits,
+            "total_events": len(fault_events),
+            "detection_rate": fault_hits / len(fault_events) if fault_events else 0.0,
+            "mean_delay_rows": float(np.mean(fault_delays)) if fault_delays else None,
+        }
     event_ranges = [(start - tolerance, end + tolerance) for start, end, _ in events]
     false_incidents = 0
     for incident in incidents:
@@ -132,6 +150,7 @@ def _event_metrics(
         "false_incidents_per_100_normal_rows": (
             false_incidents * 100.0 / normal_rows if normal_rows else 0.0
         ),
+        "by_fault": by_fault,
     }
 
 

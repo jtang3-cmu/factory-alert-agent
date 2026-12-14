@@ -36,6 +36,7 @@ from factory_agent.evaluate import (
 from factory_agent.incidents import Incident, build_incidents
 from factory_agent.online import OnlineDetector
 from factory_agent.preprocess import preprocess_sensor_data
+from factory_agent.report import render_report
 from factory_agent.tools import FactoryTools
 
 
@@ -408,7 +409,7 @@ def _run_evaluation(config_path: str | Path) -> dict[str, object]:
 def main(argv: Sequence[str] | None = None) -> int:
     """Run a project CLI command."""
     parser = argparse.ArgumentParser(prog="factory-alert")
-    parser.add_argument("command", choices=("detect", "evaluate", "stream"))
+    parser.add_argument("command", choices=("detect", "evaluate", "stream", "report"))
     parser.add_argument("--config", default="config.yaml")
     parser.add_argument("--speed", type=float, default=0.0)
     arguments = parser.parse_args(argv)
@@ -419,6 +420,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if arguments.command == "stream":
         _run_stream(cfg, arguments.speed)
+        return 0
+    if arguments.command == "report":
+        artifacts = render_report(arguments.config)
+        print(f"Wrote report artifacts to {cfg.paths.outputs}")
+        if artifacts["pdf"] is None:
+            print("PDF unavailable; print outputs/report.html from a browser.")
         return 0
     _run_evaluation(arguments.config)
     return 0

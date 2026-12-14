@@ -23,7 +23,45 @@
       "mean_delay_rows": 2.8333333333333335,
       "max_delay_rows": 6,
       "false_incidents": 0,
-      "false_incidents_per_100_normal_rows": 0.0
+      "false_incidents_per_100_normal_rows": 0.0,
+      "by_fault": {
+        "overheat": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 5.0
+        },
+        "pressure_spike": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "bearing_wear": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 3.5
+        },
+        "sensor_stuck": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        },
+        "multi_drift": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        },
+        "variance_burst": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        }
+      }
     },
     "fault_recall": {
       "overheat": 0.5238095238095238,
@@ -88,7 +126,45 @@
       "mean_delay_rows": 0.1111111111111111,
       "max_delay_rows": 2,
       "false_incidents": 8,
-      "false_incidents_per_100_normal_rows": 2.909090909090909
+      "false_incidents_per_100_normal_rows": 2.909090909090909,
+      "by_fault": {
+        "overheat": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        },
+        "pressure_spike": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "bearing_wear": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 1.5
+        },
+        "sensor_stuck": {
+          "detected_events": 1,
+          "total_events": 2,
+          "detection_rate": 0.5,
+          "mean_delay_rows": -2.0
+        },
+        "multi_drift": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "variance_burst": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        }
+      }
     },
     "fault_recall": {
       "overheat": 0.0,
@@ -150,7 +226,45 @@
       "mean_delay_rows": 1.0,
       "max_delay_rows": 6,
       "false_incidents": 8,
-      "false_incidents_per_100_normal_rows": 2.909090909090909
+      "false_incidents_per_100_normal_rows": 2.909090909090909,
+      "by_fault": {
+        "overheat": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 5.0
+        },
+        "pressure_spike": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "bearing_wear": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 1.5
+        },
+        "sensor_stuck": {
+          "detected_events": 1,
+          "total_events": 2,
+          "detection_rate": 0.5,
+          "mean_delay_rows": -2.0
+        },
+        "multi_drift": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "variance_burst": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        }
+      }
     },
     "fault_recall": {
       "overheat": 0.5238095238095238,
@@ -286,7 +400,45 @@
         "mean_delay_rows": 2.8333333333333335,
         "max_delay_rows": 6,
         "false_incidents": 0,
-        "false_incidents_per_100_normal_rows": 0.0
+        "false_incidents_per_100_normal_rows": 0.0,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 3.5
+          },
+          "sensor_stuck": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "multi_drift": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "variance_burst": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          }
+        }
       },
       "fault_recall": {
         "overheat": 0.5238095238095238,
@@ -351,7 +503,45 @@
         "mean_delay_rows": 0.1111111111111111,
         "max_delay_rows": 2,
         "false_incidents": 8,
-        "false_incidents_per_100_normal_rows": 2.909090909090909
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
       },
       "fault_recall": {
         "overheat": 0.0,
@@ -413,7 +603,45 @@
         "mean_delay_rows": 1.0,
         "max_delay_rows": 6,
         "false_incidents": 8,
-        "false_incidents_per_100_normal_rows": 2.909090909090909
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
       },
       "fault_recall": {
         "overheat": 0.5238095238095238,
@@ -478,7 +706,45 @@
         "mean_delay_rows": 1.0,
         "max_delay_rows": 6,
         "false_incidents": 8,
-        "false_incidents_per_100_normal_rows": 2.909090909090909
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
       },
       "fault_recall": {
         "overheat": 0.5238095238095238,
@@ -545,7 +811,45 @@
         "mean_delay_rows": 1.5,
         "max_delay_rows": 6,
         "false_incidents": 6,
-        "false_incidents_per_100_normal_rows": 2.1818181818181817
+        "false_incidents_per_100_normal_rows": 2.1818181818181817,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 2.5
+          },
+          "sensor_stuck": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
       },
       "fault_recall": {
         "overheat": 0.5238095238095238,
@@ -610,7 +914,45 @@
         "mean_delay_rows": 0.1111111111111111,
         "max_delay_rows": 2,
         "false_incidents": 8,
-        "false_incidents_per_100_normal_rows": 2.909090909090909
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
       },
       "fault_recall": {
         "overheat": 0.0,

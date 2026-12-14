@@ -1,0 +1,14 @@
+{
+  "name": "Smart Factory Alert Agent",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "postCreateCommand": "python -m pip install -r requirements.txt -e .",
+  "postStartCommand": "python -m factory_agent.cli --help",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "charliermarsh.ruff"]
+    }
+  }
+}

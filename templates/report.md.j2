@@ -1,0 +1,57 @@
+# Smart Factory Alert Agent
+
+## 任務與系統
+
+本專案以模擬設備資料示範門檻與 Isolation Forest 融合偵測，再將告警彙整成 incident，由固定流程工具查詢讀值、SOP 與工單。前處理和偵測只使用當下與過去資料；模型只在 baseline 區段 fit。
+
+## 資料與方法
+
+資料含 {{ results.data.n_rows }} 列，其中 {{ results.data.n_abnormal }} 列為異常；共涵蓋 {{ results.data.fault_counts|length }} 類 fault。門檻可見組有 {{ results.data.fault_group_types.threshold_visible|length }} 類，盲區組有 {{ results.data.fault_group_types.threshold_blind|length }} 類。缺值 {{ results.data.missing_cells }} 格，錯誤碼 {{ results.data.error_codes }} 筆，未補值 {{ results.data.unfilled }} 筆；{{ results.data.unscorable }} 列不評分。
+
+偵測使用 {{ results.model.n_estimators }} 棵樹、融合方式 `{{ results.model.fusion }}`、告警門檻 {{ "%.3f"|format(results.model.alert_threshold) }}。Threshold layer 只檢查題目門檻；PATTERN 表示只有 ML 判定異常。`fault_hint` 僅供事後 SOP 檢索與建議。
+
+![System architecture]({{ figure_links.architecture }}){ width={{ results.report_constraints.figure_width_percent }}% } ![Sensor readings]({{ figure_links.timeseries }}){ width={{ results.report_constraints.figure_width_percent }}% }
+
+## 評估結果
+
+| 方法 | Precision | Recall | F1 | FPR |
+|---|---:|---:|---:|---:|
+{% for key, label in [('threshold', '題目門檻'), ('iforest', 'Isolation Forest'), ('fused', '融合')] %}
+| {{ label }} | {{ "%.3f"|format(results.metrics.row_level[key].precision) }} | {{ "%.3f"|format(results.metrics.row_level[key].recall) }} | {{ "%.3f"|format(results.metrics.row_level[key].f1) }} | {{ "%.3f"|format(results.metrics.row_level[key].fpr) }} |
+{% endfor %}
+
+融合事件偵測率 {{ "%.3f"|format(results.metrics.event_level.detection_rate) }}；平均延遲 {{ results.metrics.event_level.mean_delay_rows }} 列；每百筆正常資料的誤報事件 {{ "%.3f"|format(results.metrics.event_level.false_alert_incidents_per_100_normal) }} 件。門檻盲區組的 threshold-only recall 為 {{ "%.3f"|format(results.metrics.per_group.threshold_blind.threshold.recall) }}，這是資料設計使然，不是模型成果；融合盲區 recall 為 {{ "%.3f"|format(results.metrics.per_group.threshold_blind.fused.recall) }}。
+
+| Fault | Recall | Mean delay (rows) | Lead time median (rows) |
+|---|---:|---:|---:|
+{% for name, metric in results.metrics.per_fault.items() %}
+| {{ name }} | {{ "%.3f"|format(metric.recall) }} | {{ metric.mean_delay_rows if metric.mean_delay_rows is not none else '未計算' }} | {{ metric.lead_time_median_rows if metric.lead_time_median_rows is not none else '不適用' }} |
+{% endfor %}
+
+![Method comparison]({{ figure_links.metrics }}){ width={{ results.report_constraints.figure_width_percent }}% } ![Fault-level recall]({{ figure_links.per_fault }}){ width={{ results.report_constraints.figure_width_percent }}% }
+
+穩健度使用 seeds {{ results.metrics.robustness.seeds|first }} 至 {{ results.metrics.robustness.seeds|last }}：F1 平均 {{ "%.3f"|format(results.metrics.robustness.f1_mean) }}，標準差 {{ "%.3f"|format(results.metrics.robustness.f1_std) }}。驗收目標：融合 F1 >= {{ results.metrics.targets.fused_f1 }}、事件偵測率 >= {{ results.metrics.targets.event_detection_rate }}、誤報事件 <= {{ results.metrics.targets.false_incidents_per_100_normal_rows }} 件/百筆正常資料、穩健度標準差 <= {{ results.metrics.targets.robustness_f1_std }}。
+
+| 消融方法 | F1 | Event detection rate |
+|---|---:|---:|
+{% for item in results.metrics.ablation %}
+| {{ item.name }} | {{ "%.3f"|format(item.row.f1) }} | {{ "%.3f"|format(item.event.detection_rate) }} |
+{% endfor %}
+
+## Agent、串流與品質
+
+Agent 產生 {{ results.agent.n_incidents }} 個 incidents 與 {{ results.agent.n_tickets }} 張工單；建議來源：{{ results.agent.advisor_source_counts }}。串流與批次事件一致：{{ results.stream.equivalent_to_batch }}；每列延遲 p50/p95 為 {{ "%.2f"|format(results.stream.per_row_ms_p50) }}/{{ "%.2f"|format(results.stream.per_row_ms_p95) }} ms（不含 LLM）。
+
+測試通過 {{ results.tests.passed }}/{{ results.tests.total }}，覆蓋率 {{ "%.2f"|format(results.tests.coverage_percent) }}%。混淆矩陣如下：
+
+![Streaming scores]({{ figure_links.scores }}){ width={{ results.report_constraints.figure_width_percent }}% } ![Fused confusion matrix]({{ figure_links.confusion }}){ width={{ results.report_constraints.figure_width_percent }}% }
+
+## AI 工具與限制
+
+使用工具：{{ results.ai_usage.tools|join(', ') if results.ai_usage.tools else '未記錄' }}。AI 使用紀錄有 {{ results.ai_usage.entries }} 筆；實際投入時間 {% if results.ai_usage.total_minutes_with_ai is none %}未記錄{% else %}{{ results.ai_usage.total_minutes_with_ai }} 分鐘{% endif %}；不用 AI 的時間估計 {% if results.ai_usage.total_minutes_estimated_without_ai is none %}未記錄{% else %}{{ results.ai_usage.total_minutes_estimated_without_ai }} 分鐘（自估）{% endif %}。節省比例 {% if results.ai_usage.estimated_saving_ratio is none %}無法計算{% else %}{{ "%.1f%%"|format(results.ai_usage.estimated_saving_ratio * 100) }}（自估）{% endif %}。免費方案證據：{{ results.ai_usage.free_plan_evidence|join(', ') if results.ai_usage.free_plan_evidence else '尚未提供' }}。
+
+Prompt 比較狀態：{{ results.agent.prompt_versions.status }}；逐項人工評分尚待完成。資料為程式生成，事件難度與盲區為刻意設計；上線前仍需以現場資料重新校準，並驗證 MQTT/OPC-UA、MES 與 edge 部署流程。
+
+## 重現方式
+
+執行 `make setup` 後使用 `make all`。設定與輸出檔案清單見 `config.yaml`、`outputs/results.json`；若未產生 PDF，請以瀏覽器開啟 HTML 並列印。

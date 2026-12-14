@@ -17,7 +17,8 @@ jobs:
       - run: ruff check src tests scripts
       - run: ruff format --check src tests scripts
       - run: mypy src
-      - run: make test
-      - run: make data
-      - run: make evaluate
-      - run: make detect
+      - run: make all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outputs
+          path: outputs/

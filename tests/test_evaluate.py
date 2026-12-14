@@ -84,6 +84,8 @@ def test_evl_02_event_tolerance_delay_and_false_incidents() -> None:
     assert event["total_events"] == 1
     assert event["mean_delay_rows"] == -1.0
     assert event["false_incidents"] == 1
+    assert event["by_fault"]["overheat"]["detected_events"] == 1
+    assert event["by_fault"]["overheat"]["mean_delay_rows"] == -1.0
     incidents = build_incidents(data, threshold.join(fused.drop(columns="if_score")), config)
     assert len(incidents) == 2
 

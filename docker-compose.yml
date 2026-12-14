@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    volumes:
+      - ./outputs:/app/outputs
+      - ./deliverables:/app/deliverables
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:

@@ -1,0 +1,13 @@
+{% for slide in slides %}
+# {{ slide.title }}
+
+{% for bullet in slide.bullets %}
+- {{ bullet }}
+{% endfor %}
+
+![{{ slide.title }}]({{ slide.figure_link }})
+
+講稿：{{ slide.speaker_notes }}
+
+---
+{% endfor %}
