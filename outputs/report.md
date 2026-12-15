@@ -1,18 +1,33 @@
 # Smart Factory Alert Agent
 
-## 任務與系統
+### Technical Report · 感測異常偵測、事件管理與維護建議
 
-本專案以模擬設備資料示範門檻與 Isolation Forest 融合偵測，再將告警彙整成 incident，由固定流程工具查詢讀值、SOP 與工單。前處理和偵測只使用當下與過去資料；模型只在 baseline 區段 fit。
+**專案版本 0.1.0**　|　**Seed 42**　|　**產出時間 2026-12-15T07:12:42.416107+00:00**
 
-## 資料與方法
+## 任務與端到端工作流
 
-資料含 500 列，其中 105 列為異常；共涵蓋 6 類 fault。門檻可見組有 3 類，盲區組有 3 類。缺值 28 格，錯誤碼 7 筆，未補值 0 筆；4 列不評分。
+本專案將設備感測資料轉成可追蹤的異常事件與維護建議。輸入為時間序列讀值（溫度、壓力、振動）；系統負責資料清理、因果式特徵計算、異常評分、事件彙整、SOP 檢索與工單輸出。合成資料包含 500 筆讀值、105 筆異常及 6 種故障情境，涵蓋門檻可見與門檻盲區。
 
-偵測使用 200 棵樹、融合方式 `max`、告警門檻 0.507。Threshold layer 只檢查題目門檻；PATTERN 表示只有 ML 判定異常。`fault_hint` 僅供事後 SOP 檢索與建議。
+**Workflow**　感測資料 → 前處理與 rolling 特徵 → 題目門檻 + Isolation Forest → BREACH / PATTERN → incident 彙整 → 工具查詢、SOP 建議與工單 → CLI / stream / `results.json`。
 
-![System architecture](figures/architecture.png){ width=45% } ![Sensor readings](figures/timeseries.png){ width=45% }
+![System architecture](figures/architecture.png){ width=76% }
 
-## 評估結果
+資料處理採前向補值並標記無法評分的列；特徵只讀取當下與過去資料。Scaler 與 Isolation Forest 僅在 baseline 區段 fit。標籤只供評估使用，不進入偵測路徑。
+
+## 模型與告警設計
+
+| 元件 | 設計 |
+|---|---|
+| 題目門檻 | 僅套用規格給定的感測器上下限；命中硬門檻即為 BREACH。 |
+| Isolation Forest | 200 棵樹；baseline 校準異常分數，補捉門檻內的多變量模式。 |
+| 融合 | `max` 融合，告警門檻 0.507；警報類型僅有 BREACH / PATTERN。 |
+| Agent | 固定流程執行讀值、感測器統計與 SOP 搜尋；advisor 使用模板或可選的本機 Ollama。建議不會更改偵測分數或警報類型。 |
+
+`fault_hint` 是事後啟發式，只用於 SOP 檢索與建議；不影響 `is_alert` 或警報類型。批次與逐列串流共用同一組因果特徵和評分邏輯。
+
+\r\newpage
+
+## 評估結果與 Demo
 
 | 方法 | Precision | Recall | F1 | FPR |
 |---|---:|---:|---:|---:|
@@ -20,44 +35,35 @@
 | Isolation Forest | 0.667 | 0.457 | 0.542 | 0.061 |
 | 融合 | 0.755 | 0.705 | 0.729 | 0.061 |
 
-融合事件偵測率 0.917；平均延遲 1.0 列；每百筆正常資料的誤報事件 2.909 件。門檻盲區組的 threshold-only recall 為 0.000，這是資料設計使然，不是模型成果；融合盲區 recall 為 0.724。
+融合模型的事件偵測率為 0.917（11 / 12），平均延遲 1.0 列；誤報事件率為每百筆正常資料 2.909 件。門檻盲區的 threshold-only recall 為 0.000，這是資料設計使然；融合 recall 為 0.724。Seeds 0–19 的 F1 平均值 / 標準差為 0.743 / 0.030。
 
-| Fault | Recall | Mean delay (rows) | Lead time median (rows) |
-|---|---:|---:|---:|
-| overheat | 0.524 | 5.0 | 0.0 |
-| pressure_spike | 1.000 | 0.0 | 0.0 |
-| bearing_wear | 0.750 | 1.5 | 2.0 |
-| sensor_stuck | 0.000 | -2.0 | 不適用 |
-| multi_drift | 1.000 | 0.0 | 不適用 |
-| variance_burst | 1.000 | 0.0 | 不適用 |
+![Method comparison](figures/metrics_compare.png){ width=48% } ![Fault-level recall](figures/per_fault_recall.png){ width=48% }
 
-![Method comparison](figures/metrics_compare.png){ width=45% } ![Fault-level recall](figures/per_fault_recall.png){ width=45% }
+### Demo 畫面
 
-穩健度使用 seeds 0 至 19：F1 平均 0.743，標準差 0.030。驗收目標：融合 F1 >= 0.75、事件偵測率 >= 0.9、誤報事件 <= 2.0 件/百筆正常資料、穩健度標準差 <= 0.08。
+以下畫面展示本機故障注入測試站。使用者可選擇故障訊號並編輯感測輸入，再逐筆送入專案 OnlineDetector；警報類型與 SOP 建議來自即時偵測和 Agent 流程，故障模式不會直接強制觸發警報。
 
-| 消融方法 | F1 | Event detection rate |
-|---|---:|---:|
-| threshold_only | 0.444 | 0.500 |
-| if_only | 0.542 | 0.750 |
-| fused_max | 0.729 | 0.917 |
-| fused_weighted | 0.729 | 0.917 |
-| without_rolling_features | 0.640 | 0.833 |
-| without_hard_breach_floor | 0.542 | 0.750 |
+![Fault injection test station](figures/demo_screenshot.png){ width=45% }
 
-## Agent、串流與品質
+## Agent、品質與適用範圍
 
-Agent 產生 19 個 incidents 與 6 張工單；建議來源：{'template': 19, 'ollama': 0}。串流與批次事件一致：True；每列延遲 p50/p95 為 63.13/84.66 ms（不含 LLM）。
+Agent 彙整 19 個事件並建立 6 張工單。串流每列延遲 p50 / p95 為 63.13 / 84.66 ms（不含 LLM）。測試 72 / 72 通過，覆蓋率 92.22%。資料為程式生成，異常比例與盲區設計不代表真實產線分布；部署前需以現場資料重新校準門檻、驗證漂移，並整合設備通訊與 MES。
 
-測試通過 72/72，覆蓋率 92.22%。混淆矩陣如下：
+\r\newpage
 
-![Streaming scores](figures/scores.png){ width=45% } ![Fused confusion matrix](figures/confusion.png){ width=45% }
+## AI 工具使用與治理
 
-## AI 工具與限制
+開發與審查紀錄共 13 筆，涵蓋 **Claude (web, Free plan; user reported)、Claude Code (Opus 5.5)、Codex (OpenAI)、Ollama (Qwen2.5:7b)**；使用階段包括 agent、data、detector、docs、preprocess、review、spec、tests。Claude 網頁版免費方案用於規格撰寫與方法討論（依使用者提供）；Codex 協助資料處理、偵測、Agent、測試與報告實作；Claude Code 用於交叉審查；本機 Ollama / Qwen2.5:7b 用於 advisor prompt 比較。AI 協助草擬與檢查，工程決策、整合和輸出核對由人工負責。
 
-使用工具：Claude Code (Opus 5.5), Codex (OpenAI), Ollama (Qwen2.5:7b)。AI 使用紀錄有 12 筆；實際投入時間 未記錄；不用 AI 的時間估計 未記錄。節省比例 無法計算。免費方案證據：尚未提供。
+| 項目 | 可核實紀錄 |
+|---|---|
+| AI 協作紀錄 | 13 筆；任務與成果詳見 `docs/ai_usage_log.csv`。 |
+| Code review | 第一輪記錄 6 項，修正 1 項；第二輪仍列 3 項待處理。 |
+| 方案佐證 | Claude 網頁版免費方案為使用者提供資訊；未留存方案截圖，故未標記為已驗證。 |
+| Prompt 比較 | completed；自動 schema / SOP 檢核有紀錄，人工評分仍待完成。 |
 
-Prompt 比較狀態：completed；逐項人工評分尚待完成。資料為程式生成，事件難度與盲區為刻意設計；上線前仍需以現場資料重新校準，並驗證 MQTT/OPC-UA、MES 與 edge 部署流程。
+AI 輸出只作建議草稿。偵測器保有分數與警報類型的唯一決定權；SOP 引用受知識庫清單限制，Advisor 失敗時回退至模板。AI 使用細節及佐證路徑記錄於 CSV 與審查文件。
 
 ## 重現方式
 
-執行 `make setup` 後使用 `make all`。設定與輸出檔案清單見 `config.yaml`、`outputs/results.json`；若未產生 PDF，請以瀏覽器開啟 HTML 並列印。
+Python 3.11 環境執行 `make setup`、`make all`；單獨重播 demo 使用 `make demo`。本報告中的量化結果均取自 `outputs/results.json`。資料版本由 seed 42 與設定雜湊 `fb07db2f60ce24cdf16350e03460c0294ba5d03d` 標識。

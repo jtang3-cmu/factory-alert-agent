@@ -1,7 +1,7 @@
 """Configuration loading and validation."""
 
 from pathlib import Path
-from typing import Annotated, Literal, get_args
+from typing import Annotated, Literal, cast, get_args
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -92,6 +92,27 @@ class EvalConfig(StrictModel):
     max_false_incidents_per_100: Annotated[float, Field(ge=0)]
 
 
+class DemoConfig(StrictModel):
+    """Default signal controls and replay settings for the local test station."""
+
+    server_port: PositiveInt
+    max_request_bytes: PositiveInt
+    recovery_rows: PositiveInt
+    step_delay_ms: PositiveInt
+    overheat_peak_temp: float
+    pressure_spike_pressure: float
+    bearing_wear_peak_vibration: float
+    sensor_stuck_sensor: SensorName
+    sensor_stuck_value: float
+    multi_drift_temp: float
+    multi_drift_pressure: float
+    multi_drift_vibration: float
+    variance_fraction: Annotated[float, Field(gt=0, lt=0.5)]
+    variance_fraction_min: Annotated[float, Field(gt=0)]
+    variance_fraction_max: Annotated[float, Field(gt=0, le=0.5)]
+    input_margin_factor: Annotated[float, Field(gt=0)]
+
+
 class PathsConfig(StrictModel):
     """Project output paths."""
 
@@ -115,6 +136,7 @@ class Config(StrictModel):
     agent: AgentConfig
     eval: EvalConfig
     paths: PathsConfig
+    demo: DemoConfig
 
     @model_validator(mode="after")
     def validate_configuration(self) -> "Config":
@@ -136,6 +158,46 @@ class Config(StrictModel):
         expected_blind = {"sensor_stuck", "multi_drift", "variance_burst"}
         if visible != expected_visible or blind != expected_blind:
             raise ValueError("fault_groups do not match the spec-defined visible and blind groups")
+        if self.demo.overheat_peak_temp <= self.abnormal_threshold["temp_high"]:
+            raise ValueError("demo.overheat_peak_temp must exceed the configured high threshold")
+        if self.demo.pressure_spike_pressure <= self.abnormal_threshold["pressure_high"]:
+            raise ValueError(
+                "demo.pressure_spike_pressure must exceed the configured high threshold"
+            )
+        if (
+            self.demo.bearing_wear_peak_vibration
+            <= self.abnormal_threshold["vibration_high"]
+        ):
+            raise ValueError(
+                "demo.bearing_wear_peak_vibration must exceed the configured threshold"
+            )
+        if not (
+            self.demo.variance_fraction_min
+            < self.demo.variance_fraction
+            < self.demo.variance_fraction_max
+        ):
+            raise ValueError("demo.variance_fraction must be between its configured limits")
+        drift_values = {
+            "temp": self.demo.multi_drift_temp,
+            "pressure": self.demo.multi_drift_pressure,
+            "vibration": self.demo.multi_drift_vibration,
+        }
+        for sensor, value in drift_values.items():
+            selected_sensor = cast(SensorName, sensor)
+            if not (
+                self.normal_range[selected_sensor][1]
+                < value
+                < self.abnormal_threshold[f"{sensor}_high"]
+            ):
+                raise ValueError(
+                    f"demo.multi_drift_{sensor} must be normal-range high but below threshold"
+                )
+        if not (
+            self.normal_range[self.demo.sensor_stuck_sensor][0]
+            <= self.demo.sensor_stuck_value
+            <= self.normal_range[self.demo.sensor_stuck_sensor][1]
+        ):
+            raise ValueError("demo.sensor_stuck_value must be inside its sensor's normal range")
         return self
 
 

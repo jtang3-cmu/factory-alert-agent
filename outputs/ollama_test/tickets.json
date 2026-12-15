@@ -1,0 +1,133 @@
+[
+  {
+    "ticket_id": "TCK-0001",
+    "incident_id": "INC-0004",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "可能是由於壓力调节器或阀门故障导致的压力瞬时上升。",
+      "actions": [
+        "检查压力控制回路",
+        "如果压力持续高位，请遵循现场隔离程序",
+        "验证压力传感器和工艺设定值",
+        "检查阀门和调节器",
+        "记录事件详情并通知相关人员"
+      ],
+      "urgency": "立即检查",
+      "sop_refs": [
+        "SOP-PRESS-01"
+      ],
+      "confidence": 0.8,
+      "source": "ollama"
+    }
+  },
+  {
+    "ticket_id": "TCK-0002",
+    "incident_id": "INC-0006",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "轴承磨损导致振动增加",
+      "actions": [
+        "立即检查轴承的温度和润滑情况",
+        "检查安装螺栓并确认振动来源",
+        "根据当前情况调整设备运行负载",
+        "安排轴承检查",
+        "记录并监控所有感测器数据，直至问题解决"
+      ],
+      "urgency": "Within the current shift",
+      "sop_refs": [
+        "SOP-VIB-01"
+      ],
+      "confidence": 0.8,
+      "source": "ollama"
+    }
+  },
+  {
+    "ticket_id": "TCK-0003",
+    "incident_id": "INC-0007",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "過熱可能是由於冷卻系統故障或負荷過高所致。",
+      "actions": [
+        "檢查冷卻系統",
+        "如果溫度持續上升，請減少負荷",
+        "確認溫度傳感器是否正常",
+        "通知維修團隊進行進一步檢查",
+        "記錄溫度趨勢並備案"
+      ],
+      "urgency": "當前班次內",
+      "sop_refs": [
+        "SOP-TEMP-01"
+      ],
+      "confidence": 0.85,
+      "source": "ollama"
+    }
+  },
+  {
+    "ticket_id": "TCK-0004",
+    "incident_id": "INC-0010",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "根據感測器數據，溫度持續上升至54.9°C，可能原因是冷卻系統失效或負載過重。",
+      "actions": [
+        "立即檢查冷卻系統，包括風扇、冷卻液循環等。",
+        "確認是否有過大的負載導致溫度上升。",
+        "如果溫度繼續上升，逐步減少設備負載。",
+        "通知維護團隊進行詳細檢查。",
+        "記錄此事件並報告主管。"
+      ],
+      "urgency": "緊急",
+      "sop_refs": [
+        "SOP-TEMP-01"
+      ],
+      "confidence": 0.85,
+      "source": "ollama"
+    }
+  },
+  {
+    "ticket_id": "TCK-0005",
+    "incident_id": "INC-0014",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "Based on the sensor data and the dominant sensor being vibration, it is likely that bearing wear is occurring, possibly due to inadequate lubrication or a misalignment issue.",
+      "actions": [
+        "Schedule a bearing inspection immediately to assess the condition and lubrication level.",
+        "Check the mounting bolts and vibration source to ensure there is no mechanical misalignment.",
+        "Monitor the temperature and pressure sensors as they may also be affected by the bearing wear.",
+        "If vibration levels continue to increase, consider reducing the operating load to minimize further damage.",
+        "Prepare a maintenance plan for the next shift to address the identified issues."
+      ],
+      "urgency": "Within the current shift",
+      "sop_refs": [
+        "SOP-VIB-01"
+      ],
+      "confidence": 0.8,
+      "source": "ollama"
+    }
+  },
+  {
+    "ticket_id": "TCK-0006",
+    "incident_id": "INC-0018",
+    "alert_type": "BREACH",
+    "advice": {
+      "alert_type": "BREACH",
+      "probable_cause": "可能的原因是壓力調節器或閥門出現問題，導致壓力突然上升。",
+      "actions": [
+        "檢查壓力控制回路",
+        "如果壓力仍然高，遵循場地隔離程序",
+        "確認壓力傳感器是否正常",
+        "檢查閥門和調節器是否有異常"
+      ],
+      "urgency": "立即檢查",
+      "sop_refs": [
+        "SOP-PRESS-01"
+      ],
+      "confidence": 0.8,
+      "source": "ollama"
+    }
+  }
+]

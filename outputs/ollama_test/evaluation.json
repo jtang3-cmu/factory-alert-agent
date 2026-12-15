@@ -1,0 +1,1643 @@
+{
+  "threshold_only": {
+    "row": {
+      "precision": 1.0,
+      "recall": 0.2857142857142857,
+      "f1": 0.4444444444444445,
+      "fpr": 0.0,
+      "confusion_matrix": [
+        [
+          395,
+          0
+        ],
+        [
+          75,
+          30
+        ]
+      ]
+    },
+    "event": {
+      "detected_events": 6,
+      "total_events": 12,
+      "detection_rate": 0.5,
+      "mean_delay_rows": 2.8333333333333335,
+      "max_delay_rows": 6,
+      "false_incidents": 0,
+      "false_incidents_per_100_normal_rows": 0.0,
+      "by_fault": {
+        "overheat": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 5.0
+        },
+        "pressure_spike": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "bearing_wear": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 3.5
+        },
+        "sensor_stuck": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        },
+        "multi_drift": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        },
+        "variance_burst": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        }
+      }
+    },
+    "fault_recall": {
+      "overheat": 0.5238095238095238,
+      "pressure_spike": 1.0,
+      "bearing_wear": 0.65,
+      "sensor_stuck": 0.0,
+      "multi_drift": 0.0,
+      "variance_burst": 0.0
+    },
+    "group_recall": {
+      "threshold_visible": 0.6382978723404256,
+      "threshold_blind": 0.0
+    },
+    "lead_time": {
+      "overheat": {
+        "events": 2,
+        "median_rows": 0.0,
+        "values_rows": [
+          0,
+          0
+        ]
+      },
+      "pressure_spike": {
+        "events": 2,
+        "median_rows": 0.0,
+        "values_rows": [
+          0,
+          0
+        ]
+      },
+      "bearing_wear": {
+        "events": 2,
+        "median_rows": 0.0,
+        "values_rows": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "if_only": {
+    "row": {
+      "precision": 0.6666666666666666,
+      "recall": 0.45714285714285713,
+      "f1": 0.5423728813559322,
+      "fpr": 0.060759493670886074,
+      "confusion_matrix": [
+        [
+          371,
+          24
+        ],
+        [
+          57,
+          48
+        ]
+      ]
+    },
+    "event": {
+      "detected_events": 9,
+      "total_events": 12,
+      "detection_rate": 0.75,
+      "mean_delay_rows": 0.1111111111111111,
+      "max_delay_rows": 2,
+      "false_incidents": 8,
+      "false_incidents_per_100_normal_rows": 2.909090909090909,
+      "by_fault": {
+        "overheat": {
+          "detected_events": 0,
+          "total_events": 2,
+          "detection_rate": 0.0,
+          "mean_delay_rows": null
+        },
+        "pressure_spike": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "bearing_wear": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 1.5
+        },
+        "sensor_stuck": {
+          "detected_events": 1,
+          "total_events": 2,
+          "detection_rate": 0.5,
+          "mean_delay_rows": -2.0
+        },
+        "multi_drift": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "variance_burst": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        }
+      }
+    },
+    "fault_recall": {
+      "overheat": 0.0,
+      "pressure_spike": 0.3333333333333333,
+      "bearing_wear": 0.2,
+      "sensor_stuck": 0.0,
+      "multi_drift": 1.0,
+      "variance_burst": 1.0
+    },
+    "group_recall": {
+      "threshold_visible": 0.1276595744680851,
+      "threshold_blind": 0.7241379310344828
+    },
+    "lead_time": {
+      "overheat": {
+        "events": 0,
+        "median_rows": null,
+        "values_rows": []
+      },
+      "pressure_spike": {
+        "events": 2,
+        "median_rows": 0.0,
+        "values_rows": [
+          0,
+          0
+        ]
+      },
+      "bearing_wear": {
+        "events": 2,
+        "median_rows": 2.0,
+        "values_rows": [
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "fused": {
+    "row": {
+      "precision": 0.7551020408163265,
+      "recall": 0.7047619047619048,
+      "f1": 0.7290640394088671,
+      "fpr": 0.060759493670886074,
+      "confusion_matrix": [
+        [
+          371,
+          24
+        ],
+        [
+          31,
+          74
+        ]
+      ]
+    },
+    "event": {
+      "detected_events": 11,
+      "total_events": 12,
+      "detection_rate": 0.9166666666666666,
+      "mean_delay_rows": 1.0,
+      "max_delay_rows": 6,
+      "false_incidents": 8,
+      "false_incidents_per_100_normal_rows": 2.909090909090909,
+      "by_fault": {
+        "overheat": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 5.0
+        },
+        "pressure_spike": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "bearing_wear": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 1.5
+        },
+        "sensor_stuck": {
+          "detected_events": 1,
+          "total_events": 2,
+          "detection_rate": 0.5,
+          "mean_delay_rows": -2.0
+        },
+        "multi_drift": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        },
+        "variance_burst": {
+          "detected_events": 2,
+          "total_events": 2,
+          "detection_rate": 1.0,
+          "mean_delay_rows": 0.0
+        }
+      }
+    },
+    "fault_recall": {
+      "overheat": 0.5238095238095238,
+      "pressure_spike": 1.0,
+      "bearing_wear": 0.75,
+      "sensor_stuck": 0.0,
+      "multi_drift": 1.0,
+      "variance_burst": 1.0
+    },
+    "group_recall": {
+      "threshold_visible": 0.6808510638297872,
+      "threshold_blind": 0.7241379310344828
+    },
+    "lead_time": {
+      "overheat": {
+        "events": 2,
+        "median_rows": 0.0,
+        "values_rows": [
+          0,
+          0
+        ]
+      },
+      "pressure_spike": {
+        "events": 2,
+        "median_rows": 0.0,
+        "values_rows": [
+          0,
+          0
+        ]
+      },
+      "bearing_wear": {
+        "events": 2,
+        "median_rows": 2.0,
+        "values_rows": [
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "notes": {
+    "threshold_blind_threshold_only": "Recall is 0 by construction; this is a data design property, not a finding."
+  },
+  "alert_threshold": 0.5066455915278846,
+  "development_tuning": {
+    "development_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "false_incidents": 23,
+    "normal_rows": 2751,
+    "development_row_f1": 0.7631851085832472,
+    "false_incidents_per_100_normal_rows": 0.8360596146855689
+  },
+  "robustness": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "f1_by_seed": [
+      0.751269035532995,
+      0.7830687830687831,
+      0.7169811320754716,
+      0.7572815533980582,
+      0.7849462365591398,
+      0.7291666666666667,
+      0.7499999999999999,
+      0.6785714285714286,
+      0.6907216494845361,
+      0.7731958762886598,
+      0.7264150943396226,
+      0.729281767955801,
+      0.7433628318584071,
+      0.781725888324873,
+      0.7219512195121951,
+      0.7623762376237624,
+      0.7593582887700534,
+      0.7039106145251396,
+      0.76,
+      0.7609756097560977
+    ],
+    "f1_mean": 0.7432279957155845,
+    "f1_std": 0.029613135197742568
+  },
+  "ablation": {
+    "threshold_only": {
+      "row": {
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444445,
+        "fpr": 0.0,
+        "confusion_matrix": [
+          [
+            395,
+            0
+          ],
+          [
+            75,
+            30
+          ]
+        ]
+      },
+      "event": {
+        "detected_events": 6,
+        "total_events": 12,
+        "detection_rate": 0.5,
+        "mean_delay_rows": 2.8333333333333335,
+        "max_delay_rows": 6,
+        "false_incidents": 0,
+        "false_incidents_per_100_normal_rows": 0.0,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 3.5
+          },
+          "sensor_stuck": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "multi_drift": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "variance_burst": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          }
+        }
+      },
+      "fault_recall": {
+        "overheat": 0.5238095238095238,
+        "pressure_spike": 1.0,
+        "bearing_wear": 0.65,
+        "sensor_stuck": 0.0,
+        "multi_drift": 0.0,
+        "variance_burst": 0.0
+      },
+      "group_recall": {
+        "threshold_visible": 0.6382978723404256,
+        "threshold_blind": 0.0
+      },
+      "lead_time": {
+        "overheat": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "pressure_spike": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "bearing_wear": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "if_only": {
+      "row": {
+        "precision": 0.6666666666666666,
+        "recall": 0.45714285714285713,
+        "f1": 0.5423728813559322,
+        "fpr": 0.060759493670886074,
+        "confusion_matrix": [
+          [
+            371,
+            24
+          ],
+          [
+            57,
+            48
+          ]
+        ]
+      },
+      "event": {
+        "detected_events": 9,
+        "total_events": 12,
+        "detection_rate": 0.75,
+        "mean_delay_rows": 0.1111111111111111,
+        "max_delay_rows": 2,
+        "false_incidents": 8,
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
+      },
+      "fault_recall": {
+        "overheat": 0.0,
+        "pressure_spike": 0.3333333333333333,
+        "bearing_wear": 0.2,
+        "sensor_stuck": 0.0,
+        "multi_drift": 1.0,
+        "variance_burst": 1.0
+      },
+      "group_recall": {
+        "threshold_visible": 0.1276595744680851,
+        "threshold_blind": 0.7241379310344828
+      },
+      "lead_time": {
+        "overheat": {
+          "events": 0,
+          "median_rows": null,
+          "values_rows": []
+        },
+        "pressure_spike": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "bearing_wear": {
+          "events": 2,
+          "median_rows": 2.0,
+          "values_rows": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "fused_max": {
+      "row": {
+        "precision": 0.7551020408163265,
+        "recall": 0.7047619047619048,
+        "f1": 0.7290640394088671,
+        "fpr": 0.060759493670886074,
+        "confusion_matrix": [
+          [
+            371,
+            24
+          ],
+          [
+            31,
+            74
+          ]
+        ]
+      },
+      "event": {
+        "detected_events": 11,
+        "total_events": 12,
+        "detection_rate": 0.9166666666666666,
+        "mean_delay_rows": 1.0,
+        "max_delay_rows": 6,
+        "false_incidents": 8,
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
+      },
+      "fault_recall": {
+        "overheat": 0.5238095238095238,
+        "pressure_spike": 1.0,
+        "bearing_wear": 0.75,
+        "sensor_stuck": 0.0,
+        "multi_drift": 1.0,
+        "variance_burst": 1.0
+      },
+      "group_recall": {
+        "threshold_visible": 0.6808510638297872,
+        "threshold_blind": 0.7241379310344828
+      },
+      "lead_time": {
+        "overheat": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "pressure_spike": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "bearing_wear": {
+          "events": 2,
+          "median_rows": 2.0,
+          "values_rows": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "fused_weighted": {
+      "row": {
+        "precision": 0.7551020408163265,
+        "recall": 0.7047619047619048,
+        "f1": 0.7290640394088671,
+        "fpr": 0.060759493670886074,
+        "confusion_matrix": [
+          [
+            371,
+            24
+          ],
+          [
+            31,
+            74
+          ]
+        ]
+      },
+      "event": {
+        "detected_events": 11,
+        "total_events": 12,
+        "detection_rate": 0.9166666666666666,
+        "mean_delay_rows": 1.0,
+        "max_delay_rows": 6,
+        "false_incidents": 8,
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
+      },
+      "fault_recall": {
+        "overheat": 0.5238095238095238,
+        "pressure_spike": 1.0,
+        "bearing_wear": 0.75,
+        "sensor_stuck": 0.0,
+        "multi_drift": 1.0,
+        "variance_burst": 1.0
+      },
+      "group_recall": {
+        "threshold_visible": 0.6808510638297872,
+        "threshold_blind": 0.7241379310344828
+      },
+      "lead_time": {
+        "overheat": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "pressure_spike": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "bearing_wear": {
+          "events": 2,
+          "median_rows": 2.0,
+          "values_rows": [
+            2,
+            2
+          ]
+        }
+      },
+      "alert_threshold": 0.2533227957639423,
+      "threshold_note": "re-tuned on development seeds for weighted fusion"
+    },
+    "without_rolling_features": {
+      "row": {
+        "precision": 0.8208955223880597,
+        "recall": 0.5238095238095238,
+        "f1": 0.6395348837209303,
+        "fpr": 0.030379746835443037,
+        "confusion_matrix": [
+          [
+            383,
+            12
+          ],
+          [
+            50,
+            55
+          ]
+        ]
+      },
+      "event": {
+        "detected_events": 10,
+        "total_events": 12,
+        "detection_rate": 0.8333333333333334,
+        "mean_delay_rows": 1.5,
+        "max_delay_rows": 6,
+        "false_incidents": 6,
+        "false_incidents_per_100_normal_rows": 2.1818181818181817,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 5.0
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 2.5
+          },
+          "sensor_stuck": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
+      },
+      "fault_recall": {
+        "overheat": 0.5238095238095238,
+        "pressure_spike": 1.0,
+        "bearing_wear": 0.7,
+        "sensor_stuck": 0.0,
+        "multi_drift": 0.1,
+        "variance_burst": 1.0
+      },
+      "group_recall": {
+        "threshold_visible": 0.6595744680851063,
+        "threshold_blind": 0.41379310344827586
+      },
+      "lead_time": {
+        "overheat": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "pressure_spike": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "bearing_wear": {
+          "events": 2,
+          "median_rows": 1.0,
+          "values_rows": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    "without_hard_breach_floor": {
+      "row": {
+        "precision": 0.6666666666666666,
+        "recall": 0.45714285714285713,
+        "f1": 0.5423728813559322,
+        "fpr": 0.060759493670886074,
+        "confusion_matrix": [
+          [
+            371,
+            24
+          ],
+          [
+            57,
+            48
+          ]
+        ]
+      },
+      "event": {
+        "detected_events": 9,
+        "total_events": 12,
+        "detection_rate": 0.75,
+        "mean_delay_rows": 0.1111111111111111,
+        "max_delay_rows": 2,
+        "false_incidents": 8,
+        "false_incidents_per_100_normal_rows": 2.909090909090909,
+        "by_fault": {
+          "overheat": {
+            "detected_events": 0,
+            "total_events": 2,
+            "detection_rate": 0.0,
+            "mean_delay_rows": null
+          },
+          "pressure_spike": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "bearing_wear": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 1.5
+          },
+          "sensor_stuck": {
+            "detected_events": 1,
+            "total_events": 2,
+            "detection_rate": 0.5,
+            "mean_delay_rows": -2.0
+          },
+          "multi_drift": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          },
+          "variance_burst": {
+            "detected_events": 2,
+            "total_events": 2,
+            "detection_rate": 1.0,
+            "mean_delay_rows": 0.0
+          }
+        }
+      },
+      "fault_recall": {
+        "overheat": 0.0,
+        "pressure_spike": 0.3333333333333333,
+        "bearing_wear": 0.2,
+        "sensor_stuck": 0.0,
+        "multi_drift": 1.0,
+        "variance_burst": 1.0
+      },
+      "group_recall": {
+        "threshold_visible": 0.1276595744680851,
+        "threshold_blind": 0.7241379310344828
+      },
+      "lead_time": {
+        "overheat": {
+          "events": 0,
+          "median_rows": null,
+          "values_rows": []
+        },
+        "pressure_spike": {
+          "events": 2,
+          "median_rows": 0.0,
+          "values_rows": [
+            0,
+            0
+          ]
+        },
+        "bearing_wear": {
+          "events": 2,
+          "median_rows": 2.0,
+          "values_rows": [
+            2,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "prompt_versions": {
+    "status": "completed",
+    "versions": {
+      "advisor_v1": {
+        "prompt_path": "prompts/advisor_v1.md",
+        "sample_size": 10,
+        "json_valid_rate": 1.0,
+        "first_attempt_json_valid_rate": 1.0,
+        "mean_attempts": 1.0,
+        "schema_valid_rate": 1.0,
+        "sop_reference_accuracy": 1.0,
+        "human_score": null,
+        "human_score_status": "pending manual review",
+        "samples": [
+          {
+            "incident_id": "INC-0004",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "可能是由閥門或調壓器的瞬時開閉造成壓力瞬間升高。",
+              "actions": [
+                "驗證壓力傳感器是否正常。",
+                "檢查閥門和調壓器是否有瞬時開閉的跡象。",
+                "檢查壓力控制迴路是否正常運作。",
+                "如果壓力持續高於正常範圍，遵循現場隔離程序。"
+              ],
+              "urgency": "Immediate inspection",
+              "sop_refs": [
+                "SOP-PRESS-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0006",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "轴承磨损",
+              "actions": [
+                "检查轴承温度和润滑情况",
+                "检查安装螺栓和振动来源",
+                "安排轴承检查",
+                "如果振动增加，减少操作负载"
+              ],
+              "urgency": "当前班次内",
+              "sop_refs": [
+                "SOP-VIB-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0007",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "可能由於熱傳導或電路問題導致溫度傳感器讀數偏高。",
+              "actions": [
+                "檢查溫度傳感器是否正確安裝和連接。",
+                "確認冷卻系統（如風扇、冷卻液）是否正常運行。",
+                "若溫度持續上升，減輕負荷以防止進一步加熱。"
+              ],
+              "urgency": "Within the current shift",
+              "sop_refs": [
+                "SOP-TEMP-01"
+              ],
+              "confidence": 0.9,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0010",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "可能由於冷卻系統效能下降或負載過高導致溫度上升。",
+              "actions": [
+                "檢查冷卻系統的 airflow 是否正常。",
+                "確認冷卻液循環是否暢通。",
+                "如果溫度持續上升，減少設備負載。"
+              ],
+              "urgency": "Within the current shift",
+              "sop_refs": [
+                "SOP-TEMP-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0014",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "可能由於軸承磨損導致振動異常。",
+              "actions": [
+                "檢查軸承溫度和潤滑情況",
+                "檢查安裝螺栓和振動來源",
+                "安排軸承檢查"
+              ],
+              "urgency": "Within the current shift",
+              "sop_refs": [
+                "SOP-VIB-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0018",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "可能原因是壓力值突然升高，可能是由於壓力調節閥或壓力傳感器故障。",
+              "actions": [
+                "檢查壓力控制迴路",
+                "驗證壓力傳感器和過程設定點",
+                "檢查閥門和調壓器"
+              ],
+              "urgency": " Immediate inspection",
+              "sop_refs": [
+                "SOP-PRESS-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0001",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "可能原因是壓力傳感器的信號受到了干擾或采樣配置不正確。",
+              "actions": [
+                "檢查並固定壓力傳感器的 Wiring",
+                "檢查傳感器周圍是否有機械松動或共振現象",
+                "確認採樣設定是否正確"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0005",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "压力传感器读数波动可能由于传感器接线松动、机械共振或采样设置不当引起。",
+              "actions": [
+                "Inspect sensor wiring and power noise",
+                "Check for mechanical looseness or resonance",
+                "Review sampling settings"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0017",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "可能原因包括传感器线缆松动或共振，以及采样设置不当。",
+              "actions": [
+                "检查并紧固传感器线缆",
+                "检查机械部件是否有松动或共振",
+                "确认采样配置是否正确"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0019",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "可能原因包括：传感器线缆松动或共振，机械部件松动，或数据采样设置不正确。",
+              "actions": [
+                "检查传感器线缆是否紧固，排除电源噪声",
+                "检查是否有机械部件松动或共振",
+                "确认数据采样设置是否正确"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          }
+        ]
+      },
+      "advisor_v2": {
+        "prompt_path": "prompts/advisor_v2.md",
+        "sample_size": 10,
+        "json_valid_rate": 1.0,
+        "first_attempt_json_valid_rate": 1.0,
+        "mean_attempts": 1.0,
+        "schema_valid_rate": 1.0,
+        "sop_reference_accuracy": 1.0,
+        "human_score": null,
+        "human_score_status": "pending manual review",
+        "samples": [
+          {
+            "incident_id": "INC-0004",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "壓力瞬間升高可能是由於閥門或调节器問題導致的壓力控制回路故障。",
+              "actions": [
+                "檢查壓力傳感器和過程設定點",
+                "檢查閥門和調節器",
+                "檢查壓力控制回路",
+                "如壓力持續高，請遵循場地隔離程序"
+              ],
+              "urgency": "立即檢查",
+              "sop_refs": [
+                "SOP-PRESS-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0006",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "轴承磨损，导致振动增加。",
+              "actions": [
+                "立即检查轴承温度和润滑情况。",
+                "检查安装螺栓和其他可能的振动源。",
+                "按照SOP-VIB-01中的建议安排轴承检查。",
+                "如果振动继续增加，考虑减少机器的运行负载。",
+                "通知维护团队进行进一步检查和可能的维修。"
+              ],
+              "urgency": "在当前班次内。",
+              "sop_refs": [
+                "SOP-VIB-01"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0007",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "Based on the recent temperature readings, it is likely that the temperature sensor reading is accurate and the equipment is experiencing an overheat condition.",
+              "actions": [
+                "Inspect the cooling system as per SOP-TEMP-01",
+                "Monitor the temperature and ensure it does not exceed 50°C",
+                "Verify the temperature sensor reading and check for any sensor malfunctions",
+                "Check for any blockages in the cooling airflow",
+                "Reduce load if temperature continues rising"
+              ],
+              "urgency": "Within the current shift",
+              "sop_refs": [
+                "SOP-TEMP-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0010",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "根據感測器數據，設備出現高溫過熱現象，可能是由於冷卻系統失效或負載過重所致。",
+              "actions": [
+                "立即檢查冷卻系統的運行狀態，確保風扇和冷卻液正常循環。",
+                "確認負載是否正常，必要時減少設備運行負荷。",
+                "通知維修人員進行現場檢查和故障排查。",
+                "記錄現象並將相關數據上報主管進行進一步分析。",
+                "準備冷卻系統備件，以防需要即時更換部件。"
+              ],
+              "urgency": "Within the current shift",
+              "sop_refs": [
+                "SOP-TEMP-01"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0014",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "可能由於軸承磨損導致振動增大。",
+              "actions": [
+                "立即檢查軸承溫度和潤滑油狀態",
+                "檢查固定螺栓是否有松動或異常振動源",
+                "安排軸承檢測",
+                "如果振動繼續增加，減小運行負載"
+              ],
+              "urgency": "當前班次內",
+              "sop_refs": [
+                "SOP-VIB-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0018",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "压力传感器可能因外部因素（如阀门故障）导致读数异常升高。",
+              "actions": [
+                "检查压力控制回路",
+                "检查阀门和调节器",
+                "验证压力传感器和工艺设定值",
+                "如果压力持续高，请按照站点隔离程序进行隔离"
+              ],
+              "urgency": "立即检查",
+              "sop_refs": [
+                "SOP-PRESS-01"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0001",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "可能是由於感測器的電源噪聲或是接線松動導致壓力感測器出現短暫的波動，同時伴有振動感測器的不穩定。",
+              "actions": [
+                "檢查壓力感測器的電源接線，確保沒有松動或接觸不良。",
+                "檢查設備是否有鬆動或共振，特別是壓力感測器附近。",
+                "確認感測器的採樣設定是否合適，避免過高的頻率造成數據波動。",
+                "記錄此次事件，並進行後續分析以優化感測器配置。",
+                "進行定期維護檢查，以預防未來可能的問題"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0005",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "壓力感測器可能受到電源噪聲影響或機械鬆動。",
+              "actions": [
+                "檢查壓力感測器的電源線路和噪聲問題",
+                "檢查是否存在機械鬆動或共振現象",
+                "確認採樣設置是否正確"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0017",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "可能的原因是感測器感應的機械鬆動或共振，或採樣設置有誤。由於數據顯示振動感測器的波動在事件期間保持穩定，因此可能的故障點在機械部件或感測器配置上。",
+              "actions": [
+                "檢查並固定感測器和相關連接線路",
+                "檢查機械部件是否有鬆動或共振點",
+                "確認振動感測器的採樣設置是否正確"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.7,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0019",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "机械松动或共振，或是传感器与信号线的连接问题，导致振动信号出现显著波动。",
+              "actions": [
+                "检查并紧固所有机械部件，确认无松动或共振",
+                "检查传感器的连接线，确保没有接触不良或松动",
+                "确认传感器的采样设置是否正确"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          }
+        ]
+      },
+      "advisor_v3": {
+        "prompt_path": "prompts/advisor_v3.md",
+        "sample_size": 10,
+        "json_valid_rate": 1.0,
+        "first_attempt_json_valid_rate": 1.0,
+        "mean_attempts": 1.0,
+        "schema_valid_rate": 1.0,
+        "sop_reference_accuracy": 1.0,
+        "human_score": null,
+        "human_score_status": "pending manual review",
+        "samples": [
+          {
+            "incident_id": "INC-0004",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "壓力 spike 可能由閥門或調壓器問題引起。",
+              "actions": [
+                "檢查壓力控制回路",
+                "如果壓力持續高，遵循現場隔離程序"
+              ],
+              "urgency": "立即檢查",
+              "sop_refs": [
+                "SOP-PRESS-01"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0006",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "軸承wear導致振動增加",
+              "actions": [
+                "檢查軸承溫度和潤滑",
+                "檢查固定螺絲和振動源"
+              ],
+              "urgency": "當前工作班次內",
+              "sop_refs": [
+                "SOP-VIB-01"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0007",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "溫度傳感器可能失準或設備散熱不良導致溫度過熱。",
+              "actions": [
+                "檢查冷卻系統是否正常運行",
+                "減少負載，以降低溫度"
+              ],
+              "urgency": "Within the current shift",
+              "sop_refs": [
+                "SOP-TEMP-01"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0010",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "設備的冷卻系統可能出現問題，導致溫度持續上升。",
+              "actions": [
+                "檢查冷卻系統的通風和冷卻液循環",
+                "如果溫度持續上升，減少設備負荷"
+              ],
+              "urgency": "Within the current shift",
+              "sop_refs": [
+                "SOP-TEMP-01"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0014",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "轴承磨损",
+              "actions": [
+                "安排轴承检查",
+                "如果振动增加，减少设备运行负荷"
+              ],
+              "urgency": "当前班次内",
+              "sop_refs": [
+                "SOP-VIB-01"
+              ],
+              "confidence": 0.9,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0018",
+            "fallback": false,
+            "advice": {
+              "alert_type": "BREACH",
+              "probable_cause": "壓力波動可能是由於閥門或調壓器問題引發的壓力峰值",
+              "actions": [
+                "檢查壓力控制回路",
+                "根據需要執行現場隔離程序"
+              ],
+              "urgency": "立即檢查",
+              "sop_refs": [
+                "SOP-PRESS-01"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0001",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "機器可能出現了機械鬆動或共振現象，或是採樣設定不正確。",
+              "actions": [
+                "檢查並固定鬆動部件或共振源",
+                "檢查感測器連接線路是否有鬆動",
+                "確認採樣設置是否正確"
+              ],
+              "urgency": "需即刻確認",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.9,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0005",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "機器的壓力感測器可能因電源噪訊或鬆動引起讀數波動。",
+              "actions": [
+                "檢視壓力感測器的連接線是否鬆動",
+                "檢查機器是否有鬆動部件或共振點",
+                "確認感測器的採樣設定是否正確"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.9,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0017",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "機器可能發生鬆動或共振，或者感測器的採樣設定可能需要調整。",
+              "actions": [
+                "Inspect for looseness or resonance",
+                "Verify sampling configuration"
+              ],
+              "urgency": "Prompt verification",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.8,
+              "source": "ollama"
+            },
+            "human_score": null
+          },
+          {
+            "incident_id": "INC-0019",
+            "fallback": false,
+            "advice": {
+              "alert_type": "PATTERN",
+              "probable_cause": "機器可能因為机械松動或共振导致振动传感器读数异常增加。",
+              "actions": [
+                "檢查並固定所有可能鬆動的機器部件",
+                "確認並調整感應器的採樣設定"
+              ],
+              "urgency": "急迫需驗證",
+              "sop_refs": [
+                "SOP-VIB-02"
+              ],
+              "confidence": 0.85,
+              "source": "ollama"
+            },
+            "human_score": null
+          }
+        ]
+      }
+    }
+  }
+}

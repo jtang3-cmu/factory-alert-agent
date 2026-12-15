@@ -145,3 +145,27 @@ paths:
 5. 輸出 `outputs/data_quality.json`：總列數、各欄缺失筆數、錯誤碼筆數、補值筆數、無法補值筆數、不可評分（unscorable）列數、各 fault_type 與各組（threshold_visible / threshold_blind）的筆數與比例。
 
 **驗收**：所有可評分列的特徵矩陣無 NaN/inf；特徵具因果性（改動第 k 筆之後的資料，第 k 筆及之前的特徵不變，T-PRE-05）；`data_quality.json` 的缺失與補值數量與注入紀錄一致。
+
+## Local fault injection test station
+
+The local web test station starts from the configured fault-free baseline, appends a seeded signal generated for the selected fault pattern, then runs the existing causal preprocessing and OnlineDetector row by row. The selected fault name is used only to prepare signal samples; it must not be passed to the detector, used to force an alert type, or used by the Agent to choose an SOP. The `demo` config block defines editable signal defaults and replay controls. Keep each default within or beyond the configured normal ranges and anomaly thresholds as appropriate for its selected test pattern. The API must validate browser values against config-derived bounds.
+
+```yaml
+demo:
+  server_port: 8000
+  max_request_bytes: 16384
+  recovery_rows: 5
+  step_delay_ms: 400
+  overheat_peak_temp: 55.0
+  pressure_spike_pressure: 1.12
+  bearing_wear_peak_vibration: 0.095
+  sensor_stuck_sensor: vibration
+  sensor_stuck_value: 0.03
+  multi_drift_temp: 51.0
+  multi_drift_pressure: 1.06
+  multi_drift_vibration: 0.057
+  variance_fraction: 0.1
+  variance_fraction_min: 0.01
+  variance_fraction_max: 0.49
+  input_margin_factor: 3.0
+```

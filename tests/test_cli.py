@@ -12,6 +12,7 @@ from factory_agent.cli import main
 def _temporary_config(tmp_path: Path) -> Path:
     """Create a config that reuses checked-in data and writes into a temp folder."""
     raw = yaml.safe_load(Path("config.yaml").read_text(encoding="utf-8"))
+    raw["agent"]["use_ollama"] = False
     raw["data"]["csv_path"] = str(Path("data/sensor_data.csv").resolve())
     raw["paths"]["outputs"] = str(tmp_path / "outputs")
     path = tmp_path / "config.yaml"

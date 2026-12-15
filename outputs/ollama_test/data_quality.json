@@ -1,0 +1,54 @@
+{
+  "total_rows": 500,
+  "missing_by_column": {
+    "timestamp": 0,
+    "temp": 5,
+    "pressure": 11,
+    "vibration": 12,
+    "label": 0,
+    "fault_type": 0
+  },
+  "error_codes_by_sensor": {
+    "temp": 1,
+    "pressure": 2,
+    "vibration": 4
+  },
+  "imputed_by_sensor": {
+    "temp": 6,
+    "pressure": 13,
+    "vibration": 16
+  },
+  "unresolved_by_sensor": {
+    "temp": 0,
+    "pressure": 0,
+    "vibration": 0
+  },
+  "unscorable_rows": 4,
+  "fault_counts": {
+    "normal": 395,
+    "overheat": 21,
+    "pressure_spike": 6,
+    "bearing_wear": 20,
+    "sensor_stuck": 16,
+    "multi_drift": 20,
+    "variance_burst": 22
+  },
+  "fault_proportions": {
+    "normal": 0.79,
+    "overheat": 0.042,
+    "pressure_spike": 0.012,
+    "bearing_wear": 0.04,
+    "sensor_stuck": 0.032,
+    "multi_drift": 0.04,
+    "variance_burst": 0.044
+  },
+  "fault_group_counts": {
+    "threshold_visible": 47,
+    "threshold_blind": 58
+  },
+  "fault_group_proportions": {
+    "threshold_visible": 0.094,
+    "threshold_blind": 0.116
+  },
+  "regular_intervals": true
+}

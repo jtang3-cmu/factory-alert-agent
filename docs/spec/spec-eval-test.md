@@ -93,6 +93,7 @@
 | T-AGT-05 | test_advisor | LLM 回傳非法 JSON 時重試後 fallback |
 | T-AGT-06 | test_agent | 只有 `ticket_alert_types` 內的事件（預設 BREACH）建立工單 |
 | T-AGT-07 | test_agent | 串流模式下事件開啟時立即輸出範本建議；LLM 建議延遲完成時以 `advice_updated` 補上，不阻塞下一筆 |
+| T-AGT-08 | test_agent | 啟用 Ollama advisor 並 mock 成功回應時，警報輸出與 trace 記錄 `source=ollama` 且未 fallback |
 | T-EVL-01 | test_evaluate | 指標函式在手算的小例子上結果正確 |
 | T-EVL-02 | test_evaluate | 事件層級偵測率（含 tolerance）、延遲、lead time、誤報事件數計算正確 |
 | T-EVL-03 | test_evaluate | 分組（threshold_visible / threshold_blind）recall 在手算小例子上正確 |
@@ -101,6 +102,7 @@
 | T-STR-01 | test_online | **串流與批次一致**：`fused_score`、`is_alert`、事件起訖與關閉時的最終事件欄位相同（1e-9 內） |
 | T-STR-02 | test_online | 事件狀態機：警報立即開啟事件；連續 `incident_gap + 1` 筆非警報才關閉 |
 | T-STR-03 | test_online | 暖機期與 unscorable 列回傳 `scored = False`，且不產生警報 |
+| T-DEMO-01 | test_demo_server | 故障輸入依 config 範圍驗證；各故障訊號逐列通過 OnlineDetector；PATTERN / BREACH 與 SOP 建議只取自實際偵測事件 |
 | T-RPT-01 | test_report | 報告中出現的每個數字都能在 results.json 找到 |
 | T-RPT-02 | test_report | `slides_input.json` 通過 schema 驗證，引用的圖檔存在 |
 | T-RPT-03 | test_report | `results.json` 缺欄位時報告生成給出明確錯誤，不產生半成品 |

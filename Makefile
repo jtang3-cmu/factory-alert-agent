@@ -1,4 +1,4 @@
-.PHONY: setup data detect evaluate stream demo prompts test report all
+.PHONY: setup data detect evaluate stream demo demo-web prompts test report all
 
 setup:
 	python -m pip install -r requirements.txt -e .
@@ -17,6 +17,9 @@ stream:
 
 demo: data
 	python -m factory_agent.cli stream
+
+demo-web:
+	python scripts/run_demo_server.py
 
 prompts:
 	python scripts/compare_prompts.py

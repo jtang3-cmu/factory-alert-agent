@@ -1,9 +1,9 @@
 {
   "deck": {
     "title": "Smart Factory Alert Agent",
-    "subtitle": "感測異常偵測、事件彙整與維護建議",
+    "subtitle": "從感測異常，到可執行的維護事件",
     "language": "zh-TW",
-    "duration_min": 15.5,
+    "duration_min": 15,
     "slide_count": 12
   },
   "slides": [
@@ -11,43 +11,44 @@
       "id": "s01",
       "title": "Smart Factory Alert Agent",
       "bullets": [
-        "設備感測異常偵測、事件彙整與建議流程"
+        "異常偵測",
+        "事件彙整",
+        "SOP 建議與工單"
       ],
-      "figure": "outputs\\figures\\architecture.png",
-      "speaker_notes": "介紹專案目標與偵測、建議的責任分工。",
-      "minutes": 0.5,
+      "figure": null,
+      "speaker_notes": "開場先用一句話定位：這是一個把原始感測訊號轉成維護人員可處理事件的端到端原型。接下來依序說明它面對的偵測難題、設計取捨、實際結果與目前限制。",
       "source_keys": [
+        "meta.version",
         "meta.seed",
-        "meta.version"
+        "data.n_rows",
+        "metrics.row_level.fused.f1"
       ]
     },
     {
       "id": "s02",
-      "title": "資料與前處理",
+      "title": "真正的難題：越界不等於異常全貌",
       "bullets": [
-        "資料列數：500",
-        "異常列：105",
-        "未評分列：4"
+        "硬門檻容易解釋，卻看不到門檻內的緩慢漂移或多感測器變化",
+        "逐列告警會切碎事件，維護人員難以掌握故障脈絡",
+        "本次資料包含 6 類故障；其中 3 類刻意落在門檻盲區"
       ],
-      "figure": "outputs\\figures\\timeseries.png",
-      "speaker_notes": "資料由固定 seed 產生；前處理只使用當下與過去資料。",
-      "minutes": 1,
+      "figure": null,
+      "speaker_notes": "先從問題而非模型開始。題目門檻能可靠指出明確越界，但有些訊號在單點上正常、合在時間序列或多個感測器後才異常。第二個問題是把逐列訊號整理成事件，讓告警可以被追蹤和處置。",
       "source_keys": [
-        "data.n_rows",
-        "data.n_abnormal",
-        "data.unscorable"
+        "data.fault_counts",
+        "data.fault_group_types.threshold_blind"
       ]
     },
     {
       "id": "s03",
-      "title": "偵測與 Agent 架構",
+      "title": "一條可追溯的資料到處置流程",
       "bullets": [
-        "題目門檻與 Isolation Forest 融合",
-        "固定流程工具呼叫與 SOP 建議"
+        "前處理與特徵只使用當下及過去資料",
+        "題目門檻與 Isolation Forest 分工評分，再融合成告警",
+        "Agent 查工具與 SOP，產生建議、事件和工單"
       ],
-      "figure": "outputs\\figures\\architecture.png",
-      "speaker_notes": "門檻負責已知越界；Isolation Forest 補充整體模式偵測。",
-      "minutes": 1.5,
+      "figure": null,
+      "speaker_notes": "沿著流程由左到右講解。標籤只用於評估；Scaler 與 Isolation Forest 只在 baseline fit。偵測器決定分數和 BREACH/PATTERN，Agent 與建議模型沒有權限改寫告警。",
       "source_keys": [
         "model.n_estimators",
         "model.alert_threshold"
@@ -55,141 +56,146 @@
     },
     {
       "id": "s04",
-      "title": "六類異常設計",
+      "title": "資料規模與前處理品質",
       "bullets": [
-        "門檻可見列數：47",
-        "門檻盲區列數：58"
+        "500 筆感測資料，105 筆異常列，涵蓋 6 類故障",
+        "28 個缺值與 7 個錯誤碼；以前向補值處理 35 格",
+        "4 列無法評分；門檻可見 47 列、門檻盲區 58 列"
       ],
-      "figure": "outputs\\figures\\timeseries.png",
-      "speaker_notes": "盲區類別刻意維持在題目門檻內，檢驗 ML 的補充能力。",
-      "minutes": 1.5,
+      "figure": "outputs/figures/timeseries.png",
+      "speaker_notes": "這是可重現的合成資料，不是現場抽樣。前向補值符合因果限制；無法可靠計分的列會保留為未評分。門檻可見和盲區兩組用來檢查 ML 是否補上門檻能力不足之處。",
       "source_keys": [
-        "data.group_counts.threshold_visible",
-        "data.group_counts.threshold_blind"
+        "data.n_rows",
+        "data.n_abnormal",
+        "data.unscorable",
+        "data.group_counts"
       ]
     },
     {
       "id": "s05",
-      "title": "偵測方法比較",
+      "title": "融合偵測：保留可解釋性，補上模式能力",
       "bullets": [
-        "Threshold F1：0.444",
-        "IF F1：0.542",
-        "Fused F1：0.729"
+        "題目門檻：高 precision、低 recall，幾乎沒有誤報",
+        "Isolation Forest：能找到門檻內模式，但單獨使用仍有漏報",
+        "融合 F1 0.729；門檻 / IF 分別為 0.444 / 0.542"
       ],
-      "figure": "outputs\\figures\\metrics_compare.png",
-      "speaker_notes": "列層級表現需與事件偵測率和誤報成本一起判讀。",
-      "minutes": 1.5,
+      "figure": null,
+      "speaker_notes": "用圖形比較三種方法的 F1，再補充完整 precision、recall 和 FPR。融合結果 precision 0.755、recall 0.705、FPR 0.061。這是本次固定資料集上的評估，不代表已達成產線 SLA。",
       "source_keys": [
-        "metrics.row_level.threshold.f1",
-        "metrics.row_level.iforest.f1",
-        "metrics.row_level.fused.f1"
+        "metrics.row_level"
       ]
     },
     {
       "id": "s06",
-      "title": "事件層級與消融",
+      "title": "不只看列分數：事件命中與故障差異",
       "bullets": [
-        "事件偵測率：0.917",
-        "門檻盲區 recall：0.724",
-        "誤報事件率：2.909 / 100 正常列"
+        "偵測到 12 個事件中的 11 個；平均延遲 1.0 列",
+        "門檻盲區 recall：門檻 0.000，融合 0.724",
+        "各故障差異明顯：sensor_stuck recall 為 0.00，其他類別不一",
+        "20 個 seed 的 F1 平均 0.743，標準差 0.030"
       ],
-      "figure": "outputs\\figures\\per_fault_recall.png",
-      "speaker_notes": "比較消融結果，說明 rolling 特徵和 hard-breach floor 的作用。",
-      "minutes": 1.5,
+      "figure": null,
+      "speaker_notes": "此頁先講事件指標，再看每類故障的 recall。門檻盲區的門檻 recall 為零是資料設計使然；sensor_stuck 是目前明確的弱項。多 seed 結果提供穩健度參考，但不能取代更豐富的現場資料驗證。",
       "source_keys": [
-        "metrics.event_level.detection_rate",
-        "metrics.per_group.threshold_blind.fused.recall",
-        "metrics.event_level.false_alert_incidents_per_100_normal"
+        "metrics.event_level",
+        "metrics.per_fault",
+        "metrics.robustness"
       ]
     },
     {
       "id": "s07",
-      "title": "Live demo",
+      "title": "從訊號到工單：Agent 的責任邊界",
       "bullets": [
-        "使用 make demo 逐列重播感測資料"
+        "19 個 incident 彙整為 6 張工單",
+        "工具依固定流程取得感測器資訊並搜尋 SOP",
+        "建議可用模板或本機 Ollama；SOP 引用受清單限制",
+        "fault_hint 只供事後建議，不影響告警判定"
       ],
-      "figure": "outputs\\figures\\scores.png",
-      "speaker_notes": "示範事件開啟、建議產生與 stream/batch 一致性。",
-      "minutes": 3,
-      "source_keys": [
-        "stream.equivalent_to_batch",
-        "stream.per_row_ms_p95"
-      ]
-    },
-    {
-      "id": "s08",
-      "title": "Incident 建議與工單",
-      "bullets": [
-        "事件數：19",
-        "工單數：6",
-        "Advisor prompt 狀態：completed"
-      ],
-      "figure": "outputs\\figures\\scores.png",
-      "speaker_notes": "展示事件歸因、SOP、ETA 與 ticket 輸出。",
-      "minutes": 1,
+      "figure": null,
+      "speaker_notes": "強調 Agent 的價值是把告警轉成交接資料和處置建議。它不是讓 LLM 決定設備是否異常；即使 advisor 失敗，仍回退到模板。",
       "source_keys": [
         "agent.n_incidents",
         "agent.n_tickets"
       ]
     },
     {
-      "id": "s09",
-      "title": "品質保證",
+      "id": "s08",
+      "title": "Demo：可操作的故障注入測試站",
       "bullets": [
-        "通過測試：72",
-        "覆蓋率：92.22%",
-        "批次與串流一致：True"
+        "選擇故障訊號、修改讀值，再逐筆或即時播放",
+        "每筆資料走同一套 OnlineDetector 與 SOP 建議流程",
+        "故障模式只設定輸入，不會強迫系統發出告警"
       ],
-      "figure": "outputs\\figures\\confusion.png",
-      "speaker_notes": "列出測試、覆蓋率與批次/串流驗證狀況。",
-      "minutes": 0.5,
+      "figure": "outputs/figures/demo_screenshot.png",
+      "speaker_notes": "展示測試站畫面，說明如何選擇模式、調整訊號並逐筆送入。若現場演示，建議事先啟動 python scripts/run_demo_server.py。畫面是本機測試站，不連接真實設備。",
       "source_keys": [
-        "tests.passed",
-        "tests.coverage_percent",
         "stream.equivalent_to_batch"
       ]
     },
     {
-      "id": "s10",
-      "title": "AI 工具工作流",
+      "id": "s09",
+      "title": "品質驗證：一致性、測試與延遲",
       "bullets": [
-        "工具：Claude Code (Opus 5.5), Codex (OpenAI), Ollama (Qwen2.5:7b)",
-        "Prompt 比較狀態：completed"
+        "72 項測試全數通過，覆蓋率 92.22%",
+        "批次與逐列串流結果一致",
+        "逐列延遲 p50 63.13 ms、p95 84.66 ms（不含 LLM）"
       ],
-      "figure": "outputs\\figures\\architecture.png",
-      "speaker_notes": "AI 工具使用時間如未記錄，明確說明資料缺口，不估填。",
-      "minutes": 2,
+      "figure": null,
+      "speaker_notes": "這些結果顯示目前程式路徑有基本測試與串流一致性保障。延遲是本機測量，不含 LLM，不能視為部署環境的服務承諾。",
+      "source_keys": [
+        "tests.passed",
+        "tests.coverage_percent",
+        "stream"
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "AI 工具怎麼用：產生草稿，人做判斷",
+      "bullets": [
+        "Codex：規格拆解、程式實作、測試與報告整理",
+        "Claude / Claude Code：規格討論與交叉審查",
+        "Ollama + Qwen2.5:7b：本機 advisor prompt 比較",
+        "紀錄 13 筆、涵蓋 8 個階段；分鐘與免費方案截圖未留存",
+        "兩輪 review 留有發現與追蹤，最終決策由人工確認"
+      ],
+      "figure": null,
+      "speaker_notes": "明確說明工具的用途與限制。記錄中的實際使用分鐘為空，免費方案佐證也沒有截圖，所以不宣稱節省了多少時間或已完成方案驗證。prompt 比較有自動 schema/SOP 檢核紀錄，人工評分仍待補。",
       "source_keys": [
         "ai_usage.entries",
-        "ai_usage.total_minutes_with_ai"
+        "ai_usage.by_stage",
+        "ai_usage.code_review"
       ]
     },
     {
       "id": "s11",
-      "title": "限制與上線藍圖",
+      "title": "目前限制與落地前工作",
       "bullets": [
-        "模擬資料需以現場資料重新校準",
-        "透過 MQTT/OPC-UA 串接設備資料"
+        "合成資料與故障比例不代表真實產線分布",
+        "sensor_stuck 是目前需優先改善的故障類別",
+        "以現場歷史資料重新校準，並測試漂移、斷線與缺值",
+        "先以影子模式觀察，再串接 MQTT/OPC-UA 與 MES"
       ],
-      "figure": "outputs\\figures\\architecture.png",
-      "speaker_notes": "說明合成資料的限制與上線所需的驗證工作。",
-      "minutes": 1,
+      "figure": null,
+      "speaker_notes": "把結果限制轉成落地順序：先取得現場資料、校準與監控，再做影子部署，最後才串接正式告警與維修工單。",
       "source_keys": [
         "data.n_rows",
-        "stream.per_row_ms_p95"
+        "metrics.per_fault.sensor_stuck"
       ]
     },
     {
       "id": "s12",
-      "title": "總結與 Q&A",
+      "title": "重點回顧｜程式、報告與 Demo",
       "bullets": [
-        "融合偵測、事件管理、工具建議與可重現評估"
+        "融合偵測兼顧硬門檻與門檻內模式，F1 為 0.729",
+        "事件流程把分數接到 SOP 建議與工單",
+        "公開 repository 含程式碼、測試站、圖表與技術報告",
+        "GitHub：github.com/jtang3-cmu/factory-alert-agent"
       ],
-      "figure": "outputs\\figures\\metrics_compare.png",
-      "speaker_notes": "回顧核心發現並回答問題。",
-      "minutes": 0.5,
+      "figure": null,
+      "speaker_notes": "用融合模型 F1 和端到端流程兩點總結，然後提供 repository，方便查看程式、測試、demo 與報告。最後留時間回答問題。",
       "source_keys": [
-        "metrics.row_level.fused.f1"
+        "metrics.row_level.fused.f1",
+        "metrics.event_level.detection_rate"
       ]
     }
   ]

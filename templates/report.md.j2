@@ -1,18 +1,34 @@
 # Smart Factory Alert Agent
 
-## 任務與系統
+### Technical Report · 感測異常偵測、事件管理與維護建議
 
-本專案以模擬設備資料示範門檻與 Isolation Forest 融合偵測，再將告警彙整成 incident，由固定流程工具查詢讀值、SOP 與工單。前處理和偵測只使用當下與過去資料；模型只在 baseline 區段 fit。
+**專案版本 {{ results.meta.version }}**　|　**Seed {{ results.meta.seed }}**　|　**產出時間 {{ results.meta.generated_at }}**
 
-## 資料與方法
+## 任務與端到端工作流
 
-資料含 {{ results.data.n_rows }} 列，其中 {{ results.data.n_abnormal }} 列為異常；共涵蓋 {{ results.data.fault_counts|length }} 類 fault。門檻可見組有 {{ results.data.fault_group_types.threshold_visible|length }} 類，盲區組有 {{ results.data.fault_group_types.threshold_blind|length }} 類。缺值 {{ results.data.missing_cells }} 格，錯誤碼 {{ results.data.error_codes }} 筆，未補值 {{ results.data.unfilled }} 筆；{{ results.data.unscorable }} 列不評分。
+本專案將設備感測資料轉成可追蹤的異常事件與維護建議。輸入為時間序列讀值（溫度、壓力、振動）；系統負責資料清理、因果式特徵計算、異常評分、事件彙整、SOP 檢索與工單輸出。合成資料包含 {{ results.data.n_rows }} 筆讀值、{{ results.data.n_abnormal }} 筆異常及 {{ results.data.fault_counts|length }} 種故障情境，涵蓋門檻可見與門檻盲區。
 
-偵測使用 {{ results.model.n_estimators }} 棵樹、融合方式 `{{ results.model.fusion }}`、告警門檻 {{ "%.3f"|format(results.model.alert_threshold) }}。Threshold layer 只檢查題目門檻；PATTERN 表示只有 ML 判定異常。`fault_hint` 僅供事後 SOP 檢索與建議。
+**Workflow**　感測資料 → 前處理與 rolling 特徵 → 題目門檻 + Isolation Forest → BREACH / PATTERN → incident 彙整 → 工具查詢、SOP 建議與工單 → CLI / stream / `results.json`。
 
-![System architecture]({{ figure_links.architecture }}){ width={{ results.report_constraints.figure_width_percent }}% } ![Sensor readings]({{ figure_links.timeseries }}){ width={{ results.report_constraints.figure_width_percent }}% }
+![System architecture]({{ figure_links.architecture }}){ width={{ results.report_constraints.figure_width_percent }}% }
 
-## 評估結果
+資料處理採前向補值並標記無法評分的列；特徵只讀取當下與過去資料。Scaler 與 Isolation Forest 僅在 baseline 區段 fit。標籤只供評估使用，不進入偵測路徑。
+
+## 模型與告警設計
+
+| 元件 | 設計 |
+|---|---|
+| 題目門檻 | 僅套用規格給定的感測器上下限；命中硬門檻即為 BREACH。 |
+| Isolation Forest | {{ results.model.n_estimators }} 棵樹；baseline 校準異常分數，補捉門檻內的多變量模式。 |
+| 融合 | `{{ results.model.fusion }}` 融合，告警門檻 {{ "%.3f"|format(results.model.alert_threshold) }}；警報類型僅有 BREACH / PATTERN。 |
+| Agent | 固定流程執行讀值、感測器統計與 SOP 搜尋；advisor 使用模板或可選的本機 Ollama。建議不會更改偵測分數或警報類型。 |
+
+`fault_hint` 是事後啟發式，只用於 SOP 檢索與建議；不影響 `is_alert` 或警報類型。批次與逐列串流共用同一組因果特徵和評分邏輯。
+
+
+ewpage
+
+## 評估結果與 Demo
 
 | 方法 | Precision | Recall | F1 | FPR |
 |---|---:|---:|---:|---:|
@@ -20,38 +36,38 @@
 | {{ label }} | {{ "%.3f"|format(results.metrics.row_level[key].precision) }} | {{ "%.3f"|format(results.metrics.row_level[key].recall) }} | {{ "%.3f"|format(results.metrics.row_level[key].f1) }} | {{ "%.3f"|format(results.metrics.row_level[key].fpr) }} |
 {% endfor %}
 
-融合事件偵測率 {{ "%.3f"|format(results.metrics.event_level.detection_rate) }}；平均延遲 {{ results.metrics.event_level.mean_delay_rows }} 列；每百筆正常資料的誤報事件 {{ "%.3f"|format(results.metrics.event_level.false_alert_incidents_per_100_normal) }} 件。門檻盲區組的 threshold-only recall 為 {{ "%.3f"|format(results.metrics.per_group.threshold_blind.threshold.recall) }}，這是資料設計使然，不是模型成果；融合盲區 recall 為 {{ "%.3f"|format(results.metrics.per_group.threshold_blind.fused.recall) }}。
-
-| Fault | Recall | Mean delay (rows) | Lead time median (rows) |
-|---|---:|---:|---:|
-{% for name, metric in results.metrics.per_fault.items() %}
-| {{ name }} | {{ "%.3f"|format(metric.recall) }} | {{ metric.mean_delay_rows if metric.mean_delay_rows is not none else '未計算' }} | {{ metric.lead_time_median_rows if metric.lead_time_median_rows is not none else '不適用' }} |
-{% endfor %}
+融合模型的事件偵測率為 {{ "%.3f"|format(results.metrics.event_level.detection_rate) }}（{{ results.metrics.event_level.events_detected }} / {{ results.metrics.event_level.events_total }}），平均延遲 {{ "%.1f"|format(results.metrics.event_level.mean_delay_rows) }} 列；誤報事件率為每百筆正常資料 {{ "%.3f"|format(results.metrics.event_level.false_alert_incidents_per_100_normal) }} 件。門檻盲區的 threshold-only recall 為 {{ "%.3f"|format(results.metrics.per_group.threshold_blind.threshold.recall) }}，這是資料設計使然；融合 recall 為 {{ "%.3f"|format(results.metrics.per_group.threshold_blind.fused.recall) }}。Seeds {{ results.metrics.robustness.seeds|first }}–{{ results.metrics.robustness.seeds|last }} 的 F1 平均值 / 標準差為 {{ "%.3f"|format(results.metrics.robustness.f1_mean) }} / {{ "%.3f"|format(results.metrics.robustness.f1_std) }}。
 
 ![Method comparison]({{ figure_links.metrics }}){ width={{ results.report_constraints.figure_width_percent }}% } ![Fault-level recall]({{ figure_links.per_fault }}){ width={{ results.report_constraints.figure_width_percent }}% }
 
-穩健度使用 seeds {{ results.metrics.robustness.seeds|first }} 至 {{ results.metrics.robustness.seeds|last }}：F1 平均 {{ "%.3f"|format(results.metrics.robustness.f1_mean) }}，標準差 {{ "%.3f"|format(results.metrics.robustness.f1_std) }}。驗收目標：融合 F1 >= {{ results.metrics.targets.fused_f1 }}、事件偵測率 >= {{ results.metrics.targets.event_detection_rate }}、誤報事件 <= {{ results.metrics.targets.false_incidents_per_100_normal_rows }} 件/百筆正常資料、穩健度標準差 <= {{ results.metrics.targets.robustness_f1_std }}。
+### Demo 畫面
 
-| 消融方法 | F1 | Event detection rate |
-|---|---:|---:|
-{% for item in results.metrics.ablation %}
-| {{ item.name }} | {{ "%.3f"|format(item.row.f1) }} | {{ "%.3f"|format(item.event.detection_rate) }} |
-{% endfor %}
+以下畫面取自專案 demo 動畫；完整逐列重播可執行 `make demo`。結果顯示融合 F1 {{ "%.3f"|format(results.metrics.row_level.fused.f1) }}，串流與批次一致性為 **{{ results.stream.equivalent_to_batch }}**。
+以下畫面展示本機故障注入測試站。使用者可選擇故障訊號並編輯感測輸入，再逐筆送入專案 OnlineDetector；警報類型與 SOP 建議來自即時偵測和 Agent 流程，故障模式不會直接強制觸發警報。
+![Fault injection test station](figures/demo_screenshot.png){ width={{ results.report_constraints.figure_width_percent }}% }
 
-## Agent、串流與品質
+## Agent、品質與適用範圍
 
-Agent 產生 {{ results.agent.n_incidents }} 個 incidents 與 {{ results.agent.n_tickets }} 張工單；建議來源：{{ results.agent.advisor_source_counts }}。串流與批次事件一致：{{ results.stream.equivalent_to_batch }}；每列延遲 p50/p95 為 {{ "%.2f"|format(results.stream.per_row_ms_p50) }}/{{ "%.2f"|format(results.stream.per_row_ms_p95) }} ms（不含 LLM）。
+Agent 彙整 {{ results.agent.n_incidents }} 個事件並建立 {{ results.agent.n_tickets }} 張工單。串流每列延遲 p50 / p95 為 {{ "%.2f"|format(results.stream.per_row_ms_p50) }} / {{ "%.2f"|format(results.stream.per_row_ms_p95) }} ms（不含 LLM）。測試 {{ results.tests.passed }} / {{ results.tests.total }} 通過，覆蓋率 {{ "%.2f"|format(results.tests.coverage_percent) }}%。資料為程式生成，異常比例與盲區設計不代表真實產線分布；部署前需以現場資料重新校準門檻、驗證漂移，並整合設備通訊與 MES。
 
-測試通過 {{ results.tests.passed }}/{{ results.tests.total }}，覆蓋率 {{ "%.2f"|format(results.tests.coverage_percent) }}%。混淆矩陣如下：
 
-![Streaming scores]({{ figure_links.scores }}){ width={{ results.report_constraints.figure_width_percent }}% } ![Fused confusion matrix]({{ figure_links.confusion }}){ width={{ results.report_constraints.figure_width_percent }}% }
+ewpage
 
-## AI 工具與限制
+## AI 工具使用與治理
 
-使用工具：{{ results.ai_usage.tools|join(', ') if results.ai_usage.tools else '未記錄' }}。AI 使用紀錄有 {{ results.ai_usage.entries }} 筆；實際投入時間 {% if results.ai_usage.total_minutes_with_ai is none %}未記錄{% else %}{{ results.ai_usage.total_minutes_with_ai }} 分鐘{% endif %}；不用 AI 的時間估計 {% if results.ai_usage.total_minutes_estimated_without_ai is none %}未記錄{% else %}{{ results.ai_usage.total_minutes_estimated_without_ai }} 分鐘（自估）{% endif %}。節省比例 {% if results.ai_usage.estimated_saving_ratio is none %}無法計算{% else %}{{ "%.1f%%"|format(results.ai_usage.estimated_saving_ratio * 100) }}（自估）{% endif %}。免費方案證據：{{ results.ai_usage.free_plan_evidence|join(', ') if results.ai_usage.free_plan_evidence else '尚未提供' }}。
+開發與審查紀錄共 {{ results.ai_usage.entries }} 筆，涵蓋 **{{ results.ai_usage.tools|join('、') }}**；使用階段包括 {{ results.ai_usage.get('by_stage', {}).keys()|join('、') }}。Claude 網頁版免費方案用於規格撰寫與方法討論（依使用者提供）；Codex 協助資料處理、偵測、Agent、測試與報告實作；Claude Code 用於交叉審查；本機 Ollama 用於 advisor prompt 比較。AI 協助草擬與檢查，工程決策、整合和輸出核對由人工負責。
 
-Prompt 比較狀態：{{ results.agent.prompt_versions.status }}；逐項人工評分尚待完成。資料為程式生成，事件難度與盲區為刻意設計；上線前仍需以現場資料重新校準，並驗證 MQTT/OPC-UA、MES 與 edge 部署流程。
+| 項目 | 可核實紀錄 |
+|---|---|
+| AI 協作紀錄 | {{ results.ai_usage.entries }} 筆；任務與成果詳見 `docs/ai_usage_log.csv`。 |
+{% if results.ai_usage.get('code_review') %}
+| Code review | 第一輪記錄 {{ results.ai_usage.code_review.round1_issues }} 項，修正 {{ results.ai_usage.code_review.round1_fixed }} 項；第二輪仍列 {{ results.ai_usage.code_review.round2_remaining }} 項待處理。 |
+{% endif %}
+| 方案佐證 | Claude 網頁版免費方案為使用者提供資訊；未留存方案截圖，故未標記為已驗證。 |
+| Prompt 比較 | {{ results.agent.prompt_versions.status }}；自動 schema / SOP 檢核有紀錄，人工評分仍待完成。 |
+
+AI 輸出只作建議草稿。偵測器保有分數與警報類型的唯一決定權；SOP 引用受知識庫清單限制，Advisor 失敗時回退至模板。AI 使用細節及佐證路徑記錄於 CSV 與審查文件。
 
 ## 重現方式
 
-執行 `make setup` 後使用 `make all`。設定與輸出檔案清單見 `config.yaml`、`outputs/results.json`；若未產生 PDF，請以瀏覽器開啟 HTML 並列印。
+在專案指定的 Python 環境執行 `make setup`、`make all`；單獨重播 demo 使用 `make demo`。本報告中的量化結果均取自 `outputs/results.json`。資料版本由 seed {{ results.meta.seed }} 與設定雜湊 `{{ results.meta.config_hash }}` 標識。

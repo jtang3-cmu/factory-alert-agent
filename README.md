@@ -26,6 +26,10 @@ flowchart LR
     G --> H[報告、圖表與簡報輸入]
 ```
 
+## Local test station
+
+Run `python scripts/run_demo_server.py` from the repository root, then open `http://127.0.0.1:8000/demo/`. See the [test station notes](demo/README.md) for the available fault patterns.
+
 報告、圖表和簡報中的量化資料都從 `outputs/results.json` 取得。原始 CSV 的標籤只用於評估與圖表標註，不參與偵測。模型與 scaler 僅使用 baseline 區段 fit。
 
 ## 執行方式

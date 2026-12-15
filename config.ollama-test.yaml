@@ -1,0 +1,107 @@
+seed: 42
+data:
+  n_rows: 500
+  interval_minutes: 1
+  start: '2024-06-03 19:05:00'
+  baseline_rows: 120
+  min_event_gap: 15
+  missing_rate: 0.025
+  error_code_rate: 0.006
+  error_code: -999.0
+  csv_path: outputs/ollama_test/sensor_data.csv
+normal_range:
+  temp:
+  - 45.0
+  - 50.0
+  pressure:
+  - 1.0
+  - 1.05
+  vibration:
+  - 0.02
+  - 0.04
+abnormal_threshold:
+  temp_high: 52.0
+  temp_low: 43.0
+  pressure_high: 1.08
+  pressure_low: 0.97
+  vibration_high: 0.07
+faults:
+  overheat: 2
+  pressure_spike: 2
+  bearing_wear: 2
+  sensor_stuck: 2
+  multi_drift: 2
+  variance_burst: 2
+fault_groups:
+  threshold_visible:
+  - overheat
+  - pressure_spike
+  - bearing_wear
+  threshold_blind:
+  - sensor_stuck
+  - multi_drift
+  - variance_burst
+preprocess:
+  rolling_window: 5
+  ffill_limit: 3
+detector:
+  n_estimators: 200
+  fusion: max
+  weighted:
+    rule: 0.5
+    iforest: 0.5
+  hard_breach_floor: 0.85
+  flatline_eps: 1.0e-06
+  burst_rstd_z: 3.0
+  affected_share: 0.25
+  alert_threshold: 0.506645591528
+  pattern_escalate_rows: 0
+  incident_gap: 2
+  trend_window: 10
+agent:
+  use_ollama: true
+  ollama_url: http://localhost:11434
+  ollama_model: qwen2.5:7b
+  ollama_timeout_s: 60
+  ollama_max_retries: 2
+  ticket_alert_types:
+  - BREACH
+  async_advice: true
+  recent_readings: 15
+  stats_window: 30
+  confidence_known_base: 0.65
+  confidence_unknown_base: 0.3
+  confidence_per_row: 0.02
+  prompt_path: prompts/advisor_v2.md
+  prompt_versions:
+    advisor_v1: prompts/advisor_v1.md
+    advisor_v2: prompts/advisor_v2.md
+    advisor_v3: prompts/advisor_v3.md
+  prompt_eval_events: 10
+eval:
+  event_tolerance_rows: 3
+  robustness_seed_start: 0
+  robustness_seed_count: 20
+  max_false_incidents_per_100: 2.0
+paths:
+  outputs: outputs/ollama_test
+  figures: outputs/ollama_test/figures
+  sop: knowledge/sop.yaml
+  ai_log: docs/ai_usage_log.csv
+demo:
+  server_port: 8000
+  max_request_bytes: 16384
+  recovery_rows: 5
+  step_delay_ms: 400
+  overheat_peak_temp: 55.0
+  pressure_spike_pressure: 1.12
+  bearing_wear_peak_vibration: 0.095
+  sensor_stuck_sensor: vibration
+  sensor_stuck_value: 0.03
+  multi_drift_temp: 51.0
+  multi_drift_pressure: 1.06
+  multi_drift_vibration: 0.057
+  variance_fraction: 0.1
+  variance_fraction_min: 0.01
+  variance_fraction_max: 0.49
+  input_margin_factor: 3.0

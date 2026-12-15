@@ -22,6 +22,7 @@ from factory_agent.preprocess import preprocess_sensor_data
 def context() -> tuple[Config, pd.DataFrame, list[Any]]:
     """Create a deterministic data set and batch incidents for agent checks."""
     config = load_config("config.yaml")
+    config.agent.use_ollama = False
     raw = generate_sensor_data(config)
     processed, _ = preprocess_sensor_data(raw, config)
     baseline_mask = (processed.index < config.data.baseline_rows) & ~processed["unscorable"]

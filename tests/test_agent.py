@@ -108,3 +108,58 @@ def test_agent_run_replaces_stale_tickets(context, tmp_path: Path) -> None:
     assert sorted(ticket["ticket_id"] for ticket in tickets) == expected
     assert expected == [f"TCK-{number:04d}" for number in range(1, len(expected) + 1)]
     assert all(ticket["incident_id"] != "INC-9999" for ticket in tickets)
+
+
+def test_agent_records_ollama_advice_in_result_artifacts(
+    context, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Configured Ollama advice is persisted as the source in the run artifacts."""
+    config, data, incidents = context
+    config = config.model_copy(deep=True)
+    config.paths.outputs = str(tmp_path)
+    config.agent.use_ollama = True
+
+    class Response:
+        def __enter__(self) -> "Response":
+            return self
+
+        def __exit__(self, *args: Any) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return json.dumps(
+                {
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "probable_cause": "Inspect the affected equipment",
+                                "actions": ["Check sensor readings"],
+                                "urgency": "Review",
+                                "sop_refs": [],
+                                "confidence": 0.7,
+                            }
+                        )
+                    }
+                }
+            ).encode()
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: Response())
+    alerts = FactoryAgent(data, incidents, config).run()
+
+    assert alerts
+    assert all(alert["advice"]["source"] == "ollama" for alert in alerts)
+    stored_alerts = [
+        json.loads(line)
+        for line in (tmp_path / "alerts.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    trace = [
+        json.loads(line)
+        for line in (tmp_path / "agent_trace.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    assert all(alert["advice"]["source"] == "ollama" for alert in stored_alerts)
+    assert all(
+        item["result_summary"]["source"] == "ollama"
+        for item in trace
+        if item["tool"] == "advisor.advise"
+    )
+    assert all(not item["fallback"] for item in trace if item["tool"] == "advisor.advise")

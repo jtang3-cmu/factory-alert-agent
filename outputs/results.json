@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-14T14:56:25.418911+00:00",
+    "generated_at": "2026-12-15T07:12:42.416107+00:00",
     "seed": 42,
     "config_hash": "fb07db2f60ce24cdf16350e03460c0294ba5d03d",
-    "git_commit": "b64eadbd169093c7f9450423c6f883322e582a93",
+    "git_commit": "978432e156821220df0e0972530cffe42d64dbed",
     "version": "0.1.0"
   },
   "data": {
@@ -2257,8 +2257,9 @@
     "duration_s": null
   },
   "ai_usage": {
-    "entries": 12,
+    "entries": 13,
     "tools": [
+      "Claude (web, Free plan; user reported)",
       "Claude Code (Opus 5.5)",
       "Codex (OpenAI)",
       "Ollama (Qwen2.5:7b)"
@@ -2273,7 +2274,7 @@
       "docs": 3,
       "preprocess": 1,
       "review": 2,
-      "spec": 1,
+      "spec": 2,
       "tests": 1
     },
     "code_review": {

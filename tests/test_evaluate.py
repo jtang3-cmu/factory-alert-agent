@@ -148,7 +148,9 @@ def test_ablation_evaluation_reports_all_six_methods() -> None:
 
 def test_prompt_versions_skip_live_calls_when_ollama_is_disabled() -> None:
     """Prompt versions are listed as pending instead of claiming unrun comparisons."""
-    result = evaluate_prompt_versions(load_config("config.yaml"))
+    config = load_config("config.yaml")
+    config.agent.use_ollama = False
+    result = evaluate_prompt_versions(config)
     assert result["status"] == "skipped"
     assert set(result["versions"]) == {"advisor_v1", "advisor_v2", "advisor_v3"}
     assert all(item["human_score"] is None for item in result["versions"].values())
